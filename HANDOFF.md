@@ -12,5 +12,5 @@
 - **Sin discrepancias críticas** entre `src/tailwind.css` y `00-brand-core/BRAND.md` (paleta Navy/Lavender, Forest/Mint, Olive/Lime, feedback, tipografía Ubuntu y radios coinciden).
 - **Pendientes menores de alineación documental/tokens (para evaluar en próximo hito):**
   1. Evaluar si se incorpora el token `text-muted` (`#5E5C5B` claro / `#B8B8B8` oscuro, documentado en `BRAND.md` para documentos) a `src/tailwind.css`.
-  2. Corregir en `00-brand-core/BRAND.md` la errata `#FCFCFF` → `#FCFCFC` en la sección *Jerarquía cromática* (modo claro), si se desea mantener consistencia literal.
+  2. Corregir en `00-brand-core/BRAND.md` la errata `#FCFCFF` → `#FCFCFC` en la sección _Jerarquía cromática_ (modo claro), si se desea mantener consistencia literal.
   3. Decidir con el usuario si se elimina o archiva `CLAUDE.md` (y si `CONTEXT.md`, `SPEC.md`, `HANDOFF.md` se versionan en Git o se agregan a `.gitignore`).

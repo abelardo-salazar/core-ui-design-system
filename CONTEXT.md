@@ -60,7 +60,7 @@ npm run verify:readme             # Verifica documentación de componentes/props
 - **Tipografía y radios:** `Ubuntu` (pesos 300, 400, 500, 700 autoalojados vía `@fontsource/ubuntu`), `--rounded-box: 1rem` y `--rounded-btn: 0.5rem`.
 - **Notas / observaciones menores (sin discrepancias de código):**
   - `BRAND.md` menciona `text-muted` (`#5E5C5B` claro / `#B8B8B8` oscuro) como derivado para documentos que aún no existe como token en el DS.
-  - `BRAND.md` (sección *Jerarquía cromática*, modo claro) escribe `#FCFCFF` para la base secundaria, mientras que su propia tabla de paleta y `src/tailwind.css` definen `--palette-off-white: #fcfcfc`.
+  - `BRAND.md` (sección _Jerarquía cromática_, modo claro) escribe `#FCFCFF` para la base secundaria, mientras que su propia tabla de paleta y `src/tailwind.css` definen `--palette-off-white: #fcfcfc`.
 
 ## Estado actual
 
