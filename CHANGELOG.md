@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.15.1] - 2026-11-30
+
+Migración de documentación y contexto interno del repositorio (`CONTEXT.md`, `SPEC.md`, `HANDOFF.md`), sin cambios en la API ni en los componentes.
+
 ## [0.15.0] - 2026-11-22
 
 `CardTitle` permite elegir el nivel de heading con `as`, sin cambiar su aspecto. La prop nueva
