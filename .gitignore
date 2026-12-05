@@ -37,3 +37,8 @@ STACK.md
 
 # Claude Code: local settings of each developer
 /.claude/settings.local.json
+
+# Local agent links (shared standards)
+/.agent/skills/
+/.agent/skills.json
+/.agent/rules/base-conventions.md
