@@ -1,6 +1,7 @@
 // src/index.ts
 // Exportar componentes
 import './index.css';
+export * from './components/Accordion';
 export * from './components/Alert';
 export * from './components/AspectRatio';
 export * from './components/Avatar';
@@ -25,6 +26,7 @@ export * from './components/Dialog';
 export * from './components/DropdownMenu';
 export * from './components/EmptyState';
 export * from './components/FileInput';
+export * from './components/FormField';
 export * from './components/Image';
 export * from './components/ImageUploader';
 export * from './components/Input';
@@ -38,10 +40,12 @@ export * from './components/ScrollRow';
 export * from './components/Select';
 export * from './components/Sheet';
 export * from './components/Skeleton';
+export * from './components/Slider';
 export * from './components/Switch';
 export * from './components/SwitchField';
 export * from './components/Table';
 export * from './components/NavigationBar';
+export * from './components/Pagination';
 export * from './components/Tabs';
 export * from './components/Textarea';
 export * from './components/Timeline';
