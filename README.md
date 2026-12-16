@@ -133,6 +133,7 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 
 | Componente                                                                                                                                                                                                                         | Server Component |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------- |
+| `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`                                                                                                                                                               | No               |
 | `Alert`, `AlertTitle`, `AlertDescription`                                                                                                                                                                                          | Sí               |
 | `AspectRatio`                                                                                                                                                                                                                      | Sí               |
 | `Avatar`, `AvatarImage`, `AvatarFallback`                                                                                                                                                                                          | No               |
@@ -153,6 +154,7 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuGroup`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` | No               |
 | `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`                                                                                                                                    | Sí               |
 | `FileInput`                                                                                                                                                                                                                        | No               |
+| `FormField`                                                                                                                                                                                                                        | Sí               |
 | `Image`                                                                                                                                                                                                                            | No               |
 | `ImageUploader`                                                                                                                                                                                                                    | No               |
 | `Input`                                                                                                                                                                                                                            | No               |
@@ -160,6 +162,7 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 | `Separator`                                                                                                                                                                                                                        | Sí               |
 | `SkipToContent`                                                                                                                                                                                                                    | Sí               |
 | `NavigationBar`, `NavigationBarItem`                                                                                                                                                                                               | Sí               |
+| `Pagination`, `PaginationContent`, `PaginationEllipsis`, `PaginationItem`, `PaginationLink`, `PaginationNext`, `PaginationPrevious`                                                                                                | Sí               |
 | `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`                                                                                                                                                                     | No               |
 | `Progress`                                                                                                                                                                                                                         | No               |
 | `ProgressRing`                                                                                                                                                                                                                     | Sí               |
@@ -170,6 +173,7 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 | `SelectField`                                                                                                                                                                                                                      | No               |
 | `Sheet`, `SheetPortal`, `SheetOverlay`, `SheetTrigger`, `SheetClose`, `SheetContent`, `SheetHeader`, `SheetBody`, `SheetFooter`, `SheetTitle`, `SheetDescription`                                                                  | No               |
 | `Skeleton`                                                                                                                                                                                                                         | Sí               |
+| `Slider`                                                                                                                                                                                                                           | No               |
 | `Switch`                                                                                                                                                                                                                           | No               |
 | `SwitchField`                                                                                                                                                                                                                      | No               |
 | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`                                                                                                                           | Sí               |
@@ -448,6 +452,7 @@ Cada sección indica desde qué versión existe el componente (**Desde 0.4.**), 
 | `Separator` | Divisor visual                   | `orientation`, `className`                                                                   |
 | `Skeleton`  | Placeholder de carga             | `className`                                                                                  |
 | `Chip`      | Etiqueta toggleable/removible    | `variant`, `size`, `pressed`, `defaultPressed`, `onPressedChange`, `onRemove`, `removeLabel` |
+| `FormField` | Sí                               |
 | `Image`     | Imagen con estado de carga/error | `src`, `alt`, `fallback`, `containerClassName`                                               |
 
 ### Button — Uso y Props
@@ -1560,6 +1565,7 @@ Uso (ejemplo simplificado, extraído de `DropdownMenu.stories.tsx`):
 | `Textarea`        | Texto multilinea                       | Standard HTML props, `variant?`, `error?`, `className?`                                                                                                      |
 | `Select`          | Dropdown avanzado                      | `value?`, `defaultValue?`, `onValueChange?`, `placeholder?`, `className?`                                                                                    |
 | `SelectField`     | Select con etiqueta, error y ayuda     | `label` o `aria-label`, `error?`, `helperText?`, `placeholder?`, `size?` y los props de `Select`                                                             |
+| `Slider`          | No                                     |
 | `Switch`          | Toggle binario                         | `checked?`, `defaultChecked?`, `onCheckedChange?`, `disabled?`, `className?`                                                                                 |
 | `SwitchField`     | Switch en una fila completa táctil     | `label`, `description?` y los props de `Switch`                                                                                                              |
 | `Checkbox`        | Casilla de selección                   | `checked?`, `defaultChecked?`, `onCheckedChange?`, `disabled?`, `className?`                                                                                 |

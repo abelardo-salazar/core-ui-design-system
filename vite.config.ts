@@ -63,6 +63,20 @@ function copyTailwindSource(): Plugin {
   };
 }
 
+function copyTokensJson(): Plugin {
+  const source = resolve(__dirname, 'src/tokens.json');
+  return {
+    name: 'copy-tokens-json',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'tokens.json',
+        source: readFileSync(source, 'utf8'),
+      });
+    },
+  };
+}
+
 // Publishes src/fonts.css as dist/fonts.css (exports["./fonts.css"]) with its url()s rewritten
 // to ./fonts/<file>: the same woff2 files that style.css uses, which Vite writes to dist/fonts/
 // because style.css references them (see assetFileNames below), so nothing is duplicated.
@@ -115,6 +129,7 @@ export default defineConfig({
     react(),
     tailwindcss(), // Soporte Tailwind v4
     copyTailwindSource(),
+    copyTokensJson(),
     publishFonts(),
     thirdPartyNotices(),
     dts({
@@ -159,11 +174,13 @@ export default defineConfig({
         'react',
         'react-dom',
         'react/jsx-runtime',
+        '@radix-ui/react-accordion',
         '@radix-ui/react-dialog',
         '@radix-ui/react-dropdown-menu',
         '@radix-ui/react-avatar',
         '@radix-ui/react-checkbox',
         '@radix-ui/react-select',
+        '@radix-ui/react-slider',
         '@radix-ui/react-switch',
         '@radix-ui/react-tooltip',
         '@radix-ui/react-popover',

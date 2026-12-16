@@ -37,8 +37,11 @@
 
   /* Feedback */
   --color-info: var(--info);
+  --color-info-content: var(--info-content);
   --color-success: var(--success);
+  --color-success-content: var(--success-content);
   --color-warning: var(--warning);
+  --color-warning-content: var(--warning-content);
   --color-error: var(--error);
   --color-error-content: var(--error-content);
   --color-error-focus: var(--error-focus);
@@ -46,6 +49,27 @@
 
   --radius-box: var(--rounded-box);
   --radius-btn: var(--rounded-btn);
+
+  --animate-accordion-down: accordion-down var(--duration-fast, 150ms) var(--ease-default, ease-out);
+  --animate-accordion-up: accordion-up var(--duration-fast, 150ms) var(--ease-default, ease-out);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
 }
 
 @layer base {
@@ -102,8 +126,11 @@
     --base-content: var(--palette-gray-800);
 
     --info: var(--palette-blue);
+    --info-content: var(--palette-white);
     --success: var(--palette-green);
+    --success-content: var(--palette-black);
     --warning: var(--palette-yellow);
+    --warning-content: var(--palette-black);
     --error: var(--palette-red);
     /* Text on --error needs more contrast than the base red gives on light/dark
        surfaces (WCAG 1.4.3): -content for text on bg-error, -focus as the dark
@@ -120,6 +147,22 @@
 
     --rounded-box: 1rem;
     --rounded-btn: 0.5rem;
+
+    /* Elevation */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    /* Z-Index */
+    --z-dropdown: 50;
+    --z-sticky: 100;
+    --z-modal: 200;
+    --z-toast: 300;
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   /* --- DARK MODE OVERRIDES --- */
