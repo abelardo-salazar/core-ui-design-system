@@ -50,4 +50,6 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/ScrollRow/ScrollRow.tsx',
   'src/components/Accordion/Accordion.tsx',
   'src/components/Slider/Slider.tsx',
+  'src/components/NumberInput/NumberInput.tsx',
+  'src/components/NumberInput/CurrencyInput.tsx',
 ];

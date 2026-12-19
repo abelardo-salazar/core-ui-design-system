@@ -97,3 +97,34 @@ export const TextAsOverride: Story = {
     await expect(canvas.getByText('Texto en línea').tagName).toBe('SPAN');
   },
 };
+
+// 5. Text kicker variant: uppercase, semibold, tracking-wider label.
+export const TextKicker: Story = {
+  render: () => <Text size="kicker">Resumen mensual</Text>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const kicker = canvas.getByText('Resumen mensual');
+    const classes = kicker.className.split(' ');
+    await expect(classes).toContain('text-xs');
+    await expect(classes).toContain('font-semibold');
+    await expect(classes).toContain('uppercase');
+    await expect(classes).toContain('tracking-wider');
+  },
+};
+
+// 6. tabularNums aligns digits vertically in Heading and Text.
+export const TabularNums: Story = {
+  render: () => (
+    <div className="space-y-2">
+      <Heading level="h2" tabularNums>
+        $1,234.56
+      </Heading>
+      <Text tabularNums>00:12:34.567</Text>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('$1,234.56').className.split(' ')).toContain('tabular-nums');
+    await expect(canvas.getByText('00:12:34.567').className.split(' ')).toContain('tabular-nums');
+  },
+};

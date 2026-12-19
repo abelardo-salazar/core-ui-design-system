@@ -1,5 +1,26 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`Typography`**: nueva prop opcional `tabularNums?: boolean` (`tabular-nums`) en `Heading` y `Text`, y nueva variante `size="kicker"` en `Text` (`text-xs font-semibold uppercase tracking-wider text-base-content/70`).
+- **`IconBadge`** (server-safe): contenedor de ícono reutilizable con `variant?: 'soft' | 'solid'`, `tone` semántico (`primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`), `size?: 'sm' | 'md' | 'lg'`, `shape?: 'rounded' | 'circle'` y `label?` (`role="img"` + `aria-label` o `aria-hidden="true"`).
+- **`NumberInput` y `CurrencyInput`** (`'use client'`): entrada numérica y monetaria controlada/no controlada con `decimalSeparator`, `thousandSeparator`, `precision`, `min`, `max`, `allowNegative`, `prefix`/`suffix`, `tabular-nums`, `inputMode="decimal"`, `text-base` y compatibilidad con `FormField`.
+- **`StatCard`** (server-safe): tarjeta KPI reutilizable con `label`, `value` (`tabular-nums`), `delta?`, `deltaTone?` (`'positive' | 'negative' | 'neutral'`), `icon?`, `size?: 'sm' | 'md'` y modo interactivo opcional vía `href` o `asChild`.
+- **`OfflineBanner`** (server-safe): banner accesible (`role="status"`, `aria-live="polite"`) para estado offline, modo caché/parcial o desconexión de servicios/hardware, con acción opcional de reintento (`onRetry`, `retryLabel`, `isRetrying`).
+- **`Banner`** (server-safe): banner full-width descartable (`onDismiss`, `action`, `variant?: 'info' | 'success' | 'warning' | 'error' | 'neutral'`) para avisos globales y alertas operativas.
+- **`PageHeader`** (server-safe): cabecera estándar de vista administrativa (`PageHeader`, `PageHeaderRow`, `PageHeaderHeading`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`).
+- **`Card`**: nueva prop opcional `variant?: 'default' | 'subtle' | 'outline' | 'ghost'` manteniendo `'default'` idéntico al actual.
+- **`ProgressRing`**: acepta `children?: React.ReactNode` centrado dentro del anillo para métricas compuestas (ej. `38 / 50`, `01:30`).
+- **`DataTable`**: nuevas props opcionales `toolbar`, `hideSearch`, `enableRowSelection`, `rowSelection`, `onRowSelectionChange`, `getRowId`, `selectAllLabel`, `selectRowLabel`, `loading`, `loadingRowCount`, `pageSize`, `manualPagination`, `pageCount`, `pagination` y `onPaginationChange`.
+- **`Checkbox`**: soporte visual para estado `indeterminate` (`data-[state=indeterminate]` con `MinusIcon`).
+
+### Fixed
+
+- **`Button`**: en `size="icon"` con `isLoading`, el spinner ya no agrega `mr-2` para mantenerse centrado.
+- **`TabsTrigger`**: agrega `shrink-0` como refuerzo defensivo en listas desplazables.
+
 ## [0.15.1] - 2026-11-30
 
 Migración de documentación y contexto interno del repositorio (`CONTEXT.md`, `SPEC.md`, `HANDOFF.md`), sin cambios en la API ni en los componentes.

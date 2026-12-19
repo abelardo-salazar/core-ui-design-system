@@ -10,6 +10,10 @@ const valid = [
   <Card key="b" size="md" />,
   <Card key="c" size="sm" />,
   <Card key="d" size={dynamic} />,
+  <Card key="e" variant="default" />,
+  <Card key="f" variant="subtle" />,
+  <Card key="g" variant="outline" />,
+  <Card key="h" variant="ghost" />,
 ];
 
 const invalid = [
@@ -17,6 +21,8 @@ const invalid = [
   <Card key="a" size="lg" />,
   // @ts-expect-error size is not a number
   <Card key="b" size={16} />,
+  // @ts-expect-error unknown variant
+  <Card key="c" variant="elevated" />,
 ];
 
 // CardTitle: closed `as` union (h2–h6) and a heading ref.

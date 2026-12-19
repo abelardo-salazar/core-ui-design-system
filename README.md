@@ -5,7 +5,7 @@
 ![TypeScript](https://img.shields.io/badge/typescript-5.9+-3178C6.svg)
 ![Registry](https://img.shields.io/badge/registry-npm-CB3837.svg)
 
-**Última versión publicada:** `0.15.1`.
+**Última versión publicada:** `0.15.1` (con [cambios sin publicar](./CHANGELOG.md#unreleased)).
 
 **Storybook:** [abelardo-salazar.github.io/core-ui-design-system](https://abelardo-salazar.github.io/core-ui-design-system/). Documenta la última versión publicada, no lo que aún está sin publicar en `main`.
 
@@ -138,6 +138,7 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 | `AspectRatio`                                                                                                                                                                                                                      | Sí               |
 | `Avatar`, `AvatarImage`, `AvatarFallback`                                                                                                                                                                                          | No               |
 | `Badge`                                                                                                                                                                                                                            | Sí               |
+| `Banner`                                                                                                                                                                                                                           | Sí               |
 | `Breadcrumb`, `BreadcrumbItem`                                                                                                                                                                                                     | Sí               |
 | `Button`                                                                                                                                                                                                                           | No               |
 | `Calendar`                                                                                                                                                                                                                         | No               |
@@ -162,6 +163,8 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 | `Separator`                                                                                                                                                                                                                        | Sí               |
 | `SkipToContent`                                                                                                                                                                                                                    | Sí               |
 | `NavigationBar`, `NavigationBarItem`                                                                                                                                                                                               | Sí               |
+| `OfflineBanner`                                                                                                                                                                                                                    | Sí               |
+| `PageHeader`, `PageHeaderRow`, `PageHeaderHeading`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`                                                                                                                | Sí               |
 | `Pagination`, `PaginationContent`, `PaginationEllipsis`, `PaginationItem`, `PaginationLink`, `PaginationNext`, `PaginationPrevious`                                                                                                | Sí               |
 | `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`                                                                                                                                                                     | No               |
 | `Progress`                                                                                                                                                                                                                         | No               |
@@ -174,6 +177,7 @@ Importar desde el barrel principal es seguro en un Server Component; el subpath 
 | `Sheet`, `SheetPortal`, `SheetOverlay`, `SheetTrigger`, `SheetClose`, `SheetContent`, `SheetHeader`, `SheetBody`, `SheetFooter`, `SheetTitle`, `SheetDescription`                                                                  | No               |
 | `Skeleton`                                                                                                                                                                                                                         | Sí               |
 | `Slider`                                                                                                                                                                                                                           | No               |
+| `StatCard`                                                                                                                                                                                                                         | Sí               |
 | `Switch`                                                                                                                                                                                                                           | No               |
 | `SwitchField`                                                                                                                                                                                                                      | No               |
 | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`                                                                                                                           | Sí               |

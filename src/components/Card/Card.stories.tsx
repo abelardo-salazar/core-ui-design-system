@@ -215,3 +215,49 @@ export const SizePadding: Story = {
     }
   },
 };
+
+export const Variants: Story = {
+  render: () => (
+    <div className="grid w-87.5 gap-4">
+      <Card variant="default" data-testid="card-default">
+        <CardHeader>
+          <CardTitle>Default</CardTitle>
+          <CardDescription>Superficie base-100 con borde y sombra.</CardDescription>
+        </CardHeader>
+      </Card>
+      <Card variant="subtle" data-testid="card-subtle">
+        <CardHeader>
+          <CardTitle>Subtle</CardTitle>
+          <CardDescription>Superficie base-200 para paneles secundarios.</CardDescription>
+        </CardHeader>
+      </Card>
+      <Card variant="outline" data-testid="card-outline">
+        <CardHeader>
+          <CardTitle>Outline</CardTitle>
+          <CardDescription>Fondo transparente con borde base-300.</CardDescription>
+        </CardHeader>
+      </Card>
+      <Card variant="ghost" data-testid="card-ghost">
+        <CardHeader>
+          <CardTitle>Ghost</CardTitle>
+          <CardDescription>Sin borde ni fondo visible.</CardDescription>
+        </CardHeader>
+      </Card>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('card-default').className.split(' ')).toEqual(
+      expect.arrayContaining(['bg-base-100', 'border-base-300', 'shadow-sm']),
+    );
+    await expect(canvas.getByTestId('card-subtle').className.split(' ')).toEqual(
+      expect.arrayContaining(['bg-base-200', 'border-base-300']),
+    );
+    await expect(canvas.getByTestId('card-outline').className.split(' ')).toEqual(
+      expect.arrayContaining(['bg-transparent', 'border-base-300']),
+    );
+    await expect(canvas.getByTestId('card-ghost').className.split(' ')).toEqual(
+      expect.arrayContaining(['bg-transparent', 'border-transparent']),
+    );
+  },
+};

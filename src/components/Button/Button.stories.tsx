@@ -345,3 +345,19 @@ export const FocusRingOnSurface: Story = {
     );
   },
 };
+
+export const IconLoading: Story = {
+  args: {
+    size: 'icon',
+    isLoading: true,
+    'aria-label': 'Cargando',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button', { name: 'Cargando' });
+    await expect(button.className.split(' ')).toEqual(expect.arrayContaining(['h-11', 'w-11']));
+    const spinner = button.querySelector('svg');
+    await expect(spinner).not.toBeNull();
+    await expect(spinner?.getAttribute('class')?.split(' ')).not.toContain('mr-2');
+  },
+};

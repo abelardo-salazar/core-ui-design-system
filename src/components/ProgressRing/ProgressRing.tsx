@@ -4,9 +4,7 @@ import { cn } from '../../utils/cn';
 import { progressRingVariants } from './progressRingVariants';
 
 export interface ProgressRingProps
-  extends
-    Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>,
-    VariantProps<typeof progressRingVariants> {
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof progressRingVariants> {
   value: number;
   max?: number;
   /** Ring diameter in px. */
@@ -24,6 +22,7 @@ function ProgressRing({
   size = 64,
   strokeWidth = 6,
   showValueLabel = false,
+  children,
   'aria-label': ariaLabel,
   ...props
 }: ProgressRingProps) {
@@ -65,10 +64,14 @@ function ProgressRing({
           className={cn('fill-none', progressRingVariants({ variant }))}
         />
       </svg>
-      {showValueLabel && (
-        <span className="absolute text-sm font-semibold text-base-content">
-          {Math.round(percentage)}%
-        </span>
+      {children !== undefined && children !== null && children !== false ? (
+        <div className="absolute inset-0 flex items-center justify-center">{children}</div>
+      ) : (
+        showValueLabel && (
+          <span className="absolute text-sm font-semibold text-base-content">
+            {Math.round(percentage)}%
+          </span>
+        )
       )}
     </div>
   );
