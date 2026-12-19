@@ -51,12 +51,13 @@ if (process.argv.includes('--post-build')) {
   // Every `import ... from '<spec>'` / `export ... from '<spec>'` (and `import '<spec>'`) in the chunk.
   const FROM_RE = /(?:import|export)\b[^'"]*?\bfrom\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]/g;
   const RECHARTS_RE = /(^|\/)recharts(\/|$)/;
+  const TOUR_RE = /(^|\/)SpotlightTour(\/|$)|(^|\/)tour(\.js)?$/;
   const BARREL = join(ROOT, 'dist/index.js');
 
   // Walks the graph of relative imports from `entry` (externalized bare specifiers, such as
   // react and @radix-ui/*, are not opened). Returns the visited files and the imports that
   // break a rule: `{ file, spec, reason }`.
-  function inspect(entry, { forbidBarrel }) {
+  function inspect(entry, { forbidBarrel, forbidTour = false }) {
     const visited = new Set();
     const queue = [entry];
     const offenders = [];
@@ -82,6 +83,10 @@ if (process.argv.includes('--post-build')) {
           offenders.push({ file, spec, reason: 'recharts' });
           continue;
         }
+        if (forbidTour && TOUR_RE.test(spec)) {
+          offenders.push({ file, spec, reason: 'SpotlightTour (./tour subpath)' });
+          continue;
+        }
         if (spec.startsWith('.')) {
           const target = resolve(dirname(abs), spec);
           for (const cand of [target, `${target}.js`, join(target, 'index.js')]) {
@@ -104,30 +109,40 @@ if (process.argv.includes('--post-build')) {
     {
       entry: 'dist/index.js',
       forbidBarrel: false,
-      ok: 'is free of recharts',
-      fail: 'The published root barrel (dist/index.js) pulls in recharts and is NOT safe for Server Components',
+      forbidTour: true,
+      ok: 'is free of recharts and SpotlightTour',
+      fail: 'The published root barrel (dist/index.js) pulls in recharts or SpotlightTour',
       hint:
-        '  recharts can only live under the ./charts subpath (src/charts.ts → dist/charts.js).\n' +
-        '  Check that src/index.ts re-exports nothing from src/components/Chart/ (not even transitively).',
+        '  recharts can only live under ./charts (src/charts.ts) and SpotlightTour under ./tour (src/tour.ts).\n' +
+        '  Check that src/index.ts re-exports nothing from src/components/Chart/ or src/components/SpotlightTour/.',
     },
     {
       entry: 'dist/locale.js',
       forbidBarrel: true,
+      forbidTour: true,
       ok: 'reaches neither the root barrel nor recharts',
       fail: 'The ./locale subpath (dist/locale.js) reaches modules it must not reach',
       hint: '  src/locale.ts can only re-export DayPicker locales: nothing from the barrel or components/.',
     },
+    {
+      entry: 'dist/tour.js',
+      forbidBarrel: true,
+      forbidTour: false,
+      ok: 'reaches neither the root barrel nor recharts',
+      fail: 'The ./tour subpath (dist/tour.js) reaches modules it must not reach',
+      hint: '  src/tour.ts can only import SpotlightTour and its direct UI primitives, never the root barrel.',
+    },
   ];
 
   let failed = false;
-  for (const { entry, forbidBarrel, ok, fail, hint } of CHECKS) {
+  for (const { entry, forbidBarrel, forbidTour, ok, fail, hint } of CHECKS) {
     const abs = join(ROOT, entry);
     if (!existsSync(abs)) {
       console.error(`✗ ${entry} does not exist. Did you run this check before \`vite build\`?`);
       failed = true;
       continue;
     }
-    const { visited, offenders } = inspect(abs, { forbidBarrel });
+    const { visited, offenders } = inspect(abs, { forbidBarrel, forbidTour });
     if (offenders.length > 0) {
       console.error(`✗ ${fail}:\n`);
       for (const { file, spec, reason } of offenders) {

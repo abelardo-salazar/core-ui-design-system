@@ -27,6 +27,7 @@ const CLIENT_ENTRY_POINTS = CLIENT_ENTRY_POINTS_RELATIVE.map((p) =>
 // specifically ".tsx components under src/components/", and scripts/verify-client-directives.mjs
 // checks it with that meaning.
 const CHARTS_ENTRY = resolve(__dirname, 'src/charts.ts').replace(/\\/g, '/');
+const TOUR_ENTRY = resolve(__dirname, 'src/tour.ts').replace(/\\/g, '/');
 
 function preserveUseClientDirective(): Plugin {
   return {
@@ -35,7 +36,9 @@ function preserveUseClientDirective(): Plugin {
       const facadeModuleId = chunk.facadeModuleId?.replace(/\\/g, '/');
       const isClientModule =
         !!facadeModuleId &&
-        (facadeModuleId === CHARTS_ENTRY || CLIENT_ENTRY_POINTS.includes(facadeModuleId));
+        (facadeModuleId === CHARTS_ENTRY ||
+          facadeModuleId === TOUR_ENTRY ||
+          CLIENT_ENTRY_POINTS.includes(facadeModuleId));
       const alreadyHasDirective = /^['"]use client['"];?/.test(code);
 
       if (isClientModule && !alreadyHasDirective) {
@@ -160,6 +163,7 @@ export default defineConfig({
         index: resolve(__dirname, 'src/index.ts'),
         charts: resolve(__dirname, 'src/charts.ts'),
         locale: resolve(__dirname, 'src/locale.ts'),
+        tour: resolve(__dirname, 'src/tour.ts'),
       },
       name: 'CoreUI',
       formats: ['es'], // ESM only: preserveModules requires one file per module,

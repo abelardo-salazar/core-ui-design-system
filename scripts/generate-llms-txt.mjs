@@ -20,6 +20,7 @@ const content = `# @abelardo-salazar/core-ui-design-system
 - Or import \`@abelardo-salazar/core-ui-design-system/style.css\` in non-Tailwind apps.
 - Optional font: \`@abelardo-salazar/core-ui-design-system/fonts.css\`.
 - Charts entrypoint (client-only): \`@abelardo-salazar/core-ui-design-system/charts\`.
+- Guided tour entrypoint (client-only): \`@abelardo-salazar/core-ui-design-system/tour\`.
 
 ## Public Tokens
 Override in unlayered CSS (\`:root\` / \`.dark\`):
