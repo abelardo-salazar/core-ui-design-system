@@ -58,4 +58,7 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/Stepper/Stepper.tsx',
   'src/components/ColorPicker/ColorPicker.tsx',
   'src/components/IconPicker/IconPicker.tsx',
+  'src/components/ContextualHelp/ContextualHelp.tsx',
+  'src/components/ChecklistCard/ChecklistCard.tsx',
+  'src/components/SpotlightTour/SpotlightTour.tsx',
 ];

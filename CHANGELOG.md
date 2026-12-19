@@ -22,6 +22,10 @@
 - **`Stepper`** (`'use client'`): indicador de progreso multipaso (`Stepper`, `StepperItem`, `StepperContent`) en orientación `horizontal` o `vertical`, estados `completed | current | upcoming | error`, `aria-current="step"` y soporte opcional de pasos clicables (`onStepClick`).
 - **`ColorPicker`** (`'use client'`): selector accesible de swatches (`role="group"`, `aria-label`, botones de 44px con `aria-pressed`) con los 8 tokens semánticos por defecto (`primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error`, `neutral`) o lista personalizable.
 - **`IconPicker`** (`'use client'`): grilla accesible de íconos agnóstica de librería (`icons`, `columns`, `role="group"`, `aria-label`, botones de 44px con `aria-pressed`).
+- **`Sparkline`** (subpath `./charts`): mini-gráfico SVG minimalista sin ejes para tarjetas KPI y listas (`data`, `tone?: 'primary' | 'success' | 'error' | 'warning' | 'neutral'`, `variant?: 'line' | 'area'`, `height`, `strokeWidth`, `aria-label`).
+- **`ContextualHelp`** (`'use client'`): botón `?` accesible con hit area táctil de 44px sobre `Popover` (`title?`, `description`, `tip?`, `triggerLabel?`, `side`, `align`).
+- **`ChecklistCard`** (`'use client'`): tarjeta de checklist de onboarding sobre `Card` + `Progress` + `Button` con contador `X / N`, lista de pasos, acción por paso (`onAction` / `href`) y cierre opcional (`dismissible`, `onDismiss`).
+- **`SpotlightTour`** (subpath `./tour`, `'use client'`): overlay guiado por pasos con spotlight sobre elementos objetivo (`target`), navegación por teclado (`Escape`, `ArrowLeft`/`ArrowRight`), focus management y posicionamiento automático dentro del viewport.
 
 ### Fixed
 

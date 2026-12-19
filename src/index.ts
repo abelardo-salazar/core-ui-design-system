@@ -14,6 +14,7 @@ export * from './components/Calendar';
 export * from './components/Card';
 export * from './components/Checkbox';
 export * from './components/CheckboxField';
+export * from './components/ChecklistCard';
 // `Chart` is NOT exported from the root barrel: it pulls in recharts, which calls
 // createContext() at module level and breaks the whole barrel in Server Components
 // (react-server). It lives in its own subpath, fully client-only:
@@ -22,6 +23,7 @@ export * from './components/CheckboxField';
 export * from './components/Chip';
 export * from './components/ColorPicker';
 export * from './components/Combobox';
+export * from './components/ContextualHelp';
 export * from './components/DataTable';
 export * from './components/DatePicker';
 export * from './components/DateRangePicker';

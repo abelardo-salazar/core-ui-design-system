@@ -138,6 +138,7 @@ for (const [name, file] of valueExports(join(ROOT, 'src/index.ts'))) {
 }
 const clientEntryPoints = new Set(CLIENT_ENTRY_POINTS);
 const chartsIsClient = USE_CLIENT_RE.test(read('src/charts.ts').split(/\r?\n/, 1)[0].trim());
+const tourIsClient = USE_CLIENT_RE.test(read('src/tour.ts').split(/\r?\n/, 1)[0].trim());
 
 // --- Server Components table -------------------------------------------------------------
 
@@ -158,6 +159,7 @@ if (start === -1) {
     rows.push({
       line: i + 1,
       charts: cells[0].includes('`/charts`'),
+      tour: cells[0].includes('`/tour`'),
       names: [...cells[0].matchAll(/`([A-Za-z]\w*)`/g)].map((m) => m[1]),
       value: cells[1],
     });
@@ -167,7 +169,7 @@ if (start === -1) {
 
 const expectedValue = (isClient) => (isClient ? 'No' : 'Sí');
 const rowByName = new Map();
-for (const row of rows.filter((r) => !r.charts)) {
+for (const row of rows.filter((r) => !r.charts && !r.tour)) {
   for (const name of row.names) {
     if (rowByName.has(name)) {
       problems.push(`README.md:${row.line}: \`${name}\` is listed in more than one row.`);
@@ -222,6 +224,19 @@ if (chartsRows.length !== 1) {
   problems.push(
     `README.md:${chartsRows[0].line}: \`/charts\` says "${chartsRows[0].value}", expected "${expectedValue(chartsIsClient)}" (src/charts.ts ${
       chartsIsClient ? 'starts' : 'does not start'
+    } with 'use client').`,
+  );
+}
+
+const tourRows = rows.filter((r) => r.tour);
+if (tourRows.length !== 1) {
+  problems.push(
+    `README.md: expected one Server Components row for \`/tour\`, found ${tourRows.length}.`,
+  );
+} else if (tourRows[0].value !== expectedValue(tourIsClient)) {
+  problems.push(
+    `README.md:${tourRows[0].line}: \`/tour\` says "${tourRows[0].value}", expected "${expectedValue(tourIsClient)}" (src/tour.ts ${
+      tourIsClient ? 'starts' : 'does not start'
     } with 'use client').`,
   );
 }
