@@ -1,13 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import {
-  DashboardIcon,
-  GearIcon,
-  HomeIcon,
-  PlusIcon,
-  ReaderIcon,
-} from '@radix-ui/react-icons';
+import { DashboardIcon, GearIcon, HomeIcon, PlusIcon, ReaderIcon } from '@radix-ui/react-icons';
 import {
   AppShell,
   AppShellBottomBar,

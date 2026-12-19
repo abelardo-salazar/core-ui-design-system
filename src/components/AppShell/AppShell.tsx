@@ -150,9 +150,7 @@ const AppShellSidebar = React.forwardRef<HTMLElement, AppShellSidebarProps>(
           </div>
         )}
         <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">{children}</div>
-        {footer !== undefined && (
-          <div className="border-t border-base-300 p-3">{footer}</div>
-        )}
+        {footer !== undefined && <div className="border-t border-base-300 p-3">{footer}</div>}
       </aside>
     );
   },
@@ -260,7 +258,10 @@ const AppShellSidebarItem = React.forwardRef<HTMLElement, AppShellSidebarItemPro
         {...anchorProps}
       >
         {icon !== undefined && icon !== null && (
-          <span aria-hidden="true" className="inline-flex shrink-0 items-center [&_svg]:h-5 [&_svg]:w-5">
+          <span
+            aria-hidden="true"
+            className="inline-flex shrink-0 items-center [&_svg]:h-5 [&_svg]:w-5"
+          >
             {icon}
           </span>
         )}
@@ -328,8 +329,7 @@ const AppShellBottomBar = React.forwardRef<HTMLElement, AppShellBottomBarProps>(
 );
 AppShellBottomBar.displayName = 'AppShellBottomBar';
 
-export interface AppShellBottomBarActionProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface AppShellBottomBarActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Merges props into the single child element. */
   asChild?: boolean;
 }

@@ -15,7 +15,11 @@ export interface ColorPickerOption {
 
 export const DEFAULT_COLOR_SWATCHES: readonly ColorPickerOption[] = [
   { value: 'primary', label: 'Primary', swatchClassName: 'bg-primary text-primary-content' },
-  { value: 'secondary', label: 'Secondary', swatchClassName: 'bg-secondary text-secondary-content' },
+  {
+    value: 'secondary',
+    label: 'Secondary',
+    swatchClassName: 'bg-secondary text-secondary-content',
+  },
   { value: 'accent', label: 'Accent', swatchClassName: 'bg-accent text-accent-content' },
   { value: 'info', label: 'Info', swatchClassName: 'bg-info text-info-content' },
   { value: 'success', label: 'Success', swatchClassName: 'bg-success text-success-content' },
