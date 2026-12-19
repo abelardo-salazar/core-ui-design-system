@@ -83,8 +83,16 @@ function computeTooltipPosition(
 
   if (!targetRect) {
     return {
-      top: clamp((vh - cardSize.height) / 2, VIEWPORT_MARGIN, vh - cardSize.height - VIEWPORT_MARGIN),
-      left: clamp((vw - cardSize.width) / 2, VIEWPORT_MARGIN, vw - cardSize.width - VIEWPORT_MARGIN),
+      top: clamp(
+        (vh - cardSize.height) / 2,
+        VIEWPORT_MARGIN,
+        vh - cardSize.height - VIEWPORT_MARGIN,
+      ),
+      left: clamp(
+        (vw - cardSize.width) / 2,
+        VIEWPORT_MARGIN,
+        vw - cardSize.width - VIEWPORT_MARGIN,
+      ),
     };
   }
 
@@ -153,7 +161,11 @@ const SpotlightTour: React.FC<SpotlightTourProps> = ({
 }) => {
   const [uncontrolledStep, setUncontrolledStep] = React.useState(0);
   const isControlled = controlledStep !== undefined;
-  const activeIndex = clamp(isControlled ? controlledStep : uncontrolledStep, 0, Math.max(0, steps.length - 1));
+  const activeIndex = clamp(
+    isControlled ? controlledStep : uncontrolledStep,
+    0,
+    Math.max(0, steps.length - 1),
+  );
 
   const cardRef = React.useRef<HTMLDivElement>(null);
   const previousFocusRef = React.useRef<HTMLElement | null>(null);

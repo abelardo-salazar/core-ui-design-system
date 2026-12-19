@@ -126,7 +126,9 @@ const ChecklistCard = React.forwardRef<HTMLDivElement, ChecklistCardProps>(
                       <p
                         className={cn(
                           'text-sm font-medium',
-                          step.completed ? 'text-base-content/60 line-through' : 'text-base-content',
+                          step.completed
+                            ? 'text-base-content/60 line-through'
+                            : 'text-base-content',
                         )}
                       >
                         {step.title}
