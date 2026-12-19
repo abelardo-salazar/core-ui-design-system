@@ -54,4 +54,8 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/NumberInput/CurrencyInput.tsx',
   'src/components/SearchBar/SearchBar.tsx',
   'src/components/SegmentedControl/SegmentedControl.tsx',
+  'src/components/AppShell/AppShell.tsx',
+  'src/components/Stepper/Stepper.tsx',
+  'src/components/ColorPicker/ColorPicker.tsx',
+  'src/components/IconPicker/IconPicker.tsx',
 ];
