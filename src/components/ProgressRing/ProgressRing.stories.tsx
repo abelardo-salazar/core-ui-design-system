@@ -95,3 +95,44 @@ export const ClampedOverflow: Story = {
     await expect(canvas.getByText('100%')).toBeInTheDocument();
   },
 };
+
+// 8. Custom children (composite metric, takes precedence over showValueLabel)
+export const CustomChildren: Story = {
+  args: {
+    value: 38,
+    max: 50,
+    size: 120,
+    strokeWidth: 8,
+    showValueLabel: true,
+    'aria-label': 'Aforo actual',
+    children: (
+      <div className="flex flex-col items-center leading-tight">
+        <span className="text-lg font-bold tabular-nums text-base-content">38 / 50</span>
+        <span className="text-xs text-base-content/65">lugares</span>
+      </div>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('38 / 50')).toBeInTheDocument();
+    await expect(canvas.getByText('lugares')).toBeInTheDocument();
+    await expect(canvas.queryByText('76%')).not.toBeInTheDocument();
+  },
+};
+
+// 9. Kiosk timer display
+export const KioskTimer: Story = {
+  args: {
+    value: 90,
+    max: 120,
+    size: 140,
+    strokeWidth: 10,
+    variant: 'warning',
+    'aria-label': 'Tiempo restante',
+    children: <span className="text-2xl font-bold tabular-nums text-base-content">01:30</span>,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('01:30')).toBeInTheDocument();
+  },
+};

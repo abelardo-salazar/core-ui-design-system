@@ -49,3 +49,16 @@ export const Default: Story = {
     await expect(args.onCheckedChange).toHaveBeenLastCalledWith(false);
   },
 };
+
+export const Indeterminate: Story = {
+  args: {
+    checked: 'indeterminate',
+    'aria-label': 'Seleccionar algunos elementos',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const checkbox = canvas.getByRole('checkbox', { name: 'Seleccionar algunos elementos' });
+    await expect(checkbox).toHaveAttribute('data-state', 'indeterminate');
+    await expect(checkbox).toHaveAttribute('aria-checked', 'mixed');
+  },
+};

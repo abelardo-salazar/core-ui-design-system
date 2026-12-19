@@ -313,3 +313,71 @@ export const CustomLabels: Story = {
     await expect(canvas.getByText('Página 1 de 3')).toBeInTheDocument();
   },
 };
+
+export const WithToolbarAndHiddenSearch: Story = {
+  render: () => (
+    <DataTable
+      columns={columns}
+      data={people}
+      hideSearch
+      toolbar={<Button size="sm">Exportar CSV</Button>}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByPlaceholderText('Search...')).not.toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Exportar CSV' })).toBeInTheDocument();
+  },
+};
+
+export const RowSelection: Story = {
+  render: () => (
+    <DataTable
+      columns={columns}
+      data={people.slice(0, 4)}
+      enableRowSelection
+      selectAllLabel="Seleccionar todos"
+      selectRowLabel={(row) => `Seleccionar a ${row.name}`}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const selectAll = canvas.getByRole('checkbox', { name: 'Seleccionar todos' });
+    const firstRowCheckbox = canvas.getByRole('checkbox', { name: 'Seleccionar a Marta' });
+
+    await userEvent.click(firstRowCheckbox);
+    await expect(firstRowCheckbox).toBeChecked();
+    await expect(selectAll).toHaveAttribute('data-state', 'indeterminate');
+
+    await userEvent.click(selectAll);
+    await expect(selectAll).toBeChecked();
+  },
+};
+
+export const LoadingState: Story = {
+  render: () => <DataTable columns={columns} data={[]} loading loadingRowCount={3} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const table = canvas.getByRole('table');
+    await expect(table).toHaveAttribute('aria-busy', 'true');
+    // 1 header row + 3 skeleton rows = 4 rows
+    await expect(canvas.getAllByRole('row')).toHaveLength(4);
+  },
+};
+
+export const ControlledPagination: Story = {
+  render: () => (
+    <DataTable
+      columns={columns}
+      data={people.slice(0, 5)}
+      manualPagination
+      pageCount={4}
+      pagination={{ pageIndex: 1, pageSize: 5 }}
+      onPaginationChange={() => {}}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('Page 2 of 4')).toBeInTheDocument();
+  },
+};

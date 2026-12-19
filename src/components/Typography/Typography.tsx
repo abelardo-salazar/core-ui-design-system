@@ -26,14 +26,21 @@ const headingVariants = cva(
 export interface HeadingProps
   extends React.HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  tabularNums?: boolean;
 }
 
 const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
-  ({ className, level, as, ...props }, ref) => {
+  ({ className, level, as, tabularNums, ...props }, ref) => {
     // If 'as' is not provided, we default to the HTML tag matching the level (e.g. level="h1" -> <h1>)
     const Component = as || level || 'h2';
 
-    return <Component ref={ref} className={cn(headingVariants({ level, className }))} {...props} />;
+    return (
+      <Component
+        ref={ref}
+        className={cn(headingVariants({ level }), tabularNums && 'tabular-nums', className)}
+        {...props}
+      />
+    );
   },
 );
 Heading.displayName = 'Heading';
@@ -50,6 +57,7 @@ const textVariants = cva('text-base-content', {
       lg: 'text-lg font-semibold',
       lead: 'text-xl text-base-content/80',
       muted: 'text-sm text-base-content',
+      kicker: 'text-xs font-semibold uppercase tracking-wider text-base-content/70',
     },
     weight: {
       normal: 'font-normal',
@@ -59,19 +67,23 @@ const textVariants = cva('text-base-content', {
   },
   defaultVariants: {
     size: 'md',
-    weight: 'normal',
   },
 });
 
 export interface TextProps
   extends React.HTMLAttributes<HTMLParagraphElement>, VariantProps<typeof textVariants> {
   as?: React.ElementType;
+  tabularNums?: boolean;
 }
 
 const Text = React.forwardRef<HTMLParagraphElement, TextProps>(
-  ({ className, size, weight, as: Component = 'p', ...props }, ref) => {
+  ({ className, size, weight, tabularNums, as: Component = 'p', ...props }, ref) => {
     return (
-      <Component ref={ref} className={cn(textVariants({ size, weight, className }))} {...props} />
+      <Component
+        ref={ref}
+        className={cn(textVariants({ size, weight }), tabularNums && 'tabular-nums', className)}
+        {...props}
+      />
     );
   },
 );

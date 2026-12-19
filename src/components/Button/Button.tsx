@@ -42,6 +42,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // instead of applying the class (same risk that already happened with `size` in Badge).
     const classes = cn(buttonVariants({ variant, size, shape, fullWidth, className }));
     const isDisabled = isLoading || disabled;
+    const spinnerClassName = cn(
+      'h-4 w-4 animate-spin',
+      size !== 'icon' && children != null && 'mr-2',
+    );
 
     if (asChild) {
       const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -62,7 +66,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           onClick={handleClick}
           {...props}
         >
-          {isLoading && <ReloadIcon className="mr-2 h-4 w-4 animate-spin" />}
+          {isLoading && <ReloadIcon className={spinnerClassName} />}
           {!isLoading && startIcon && <span className="mr-2">{startIcon}</span>}
           <Slottable>{children}</Slottable>
           {!isLoading && endIcon && <span className="ml-2">{endIcon}</span>}
@@ -72,7 +76,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <button className={classes} disabled={isDisabled} onClick={onClick} ref={ref} {...props}>
-        {isLoading && <ReloadIcon className="mr-2 h-4 w-4 animate-spin" />}
+        {isLoading && <ReloadIcon className={spinnerClassName} />}
         {!isLoading && startIcon && <span className="mr-2">{startIcon}</span>}
         {children}
         {!isLoading && endIcon && <span className="ml-2">{endIcon}</span>}

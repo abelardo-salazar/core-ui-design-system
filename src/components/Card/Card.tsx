@@ -1,5 +1,7 @@
 import * as React from 'react';
+import { type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
+import { cardVariants } from './cardVariants';
 
 // Server-safe: the root gets `size` as a prop and the parts read it through CSS (data-size on
 // the root + group-data-[size=sm]/card on each part), not through a React context, which would
@@ -11,25 +13,24 @@ const SM_HEADER = 'group-data-[size=sm]/card:p-4';
 // px/pb, not p-4: the variant's specificity would also beat the base's pt-0.
 const SM_BODY = 'group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pb-4';
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardProps
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
   /** Padding of the parts: `md` 24px, `sm` 16px. @default 'md' */
   size?: 'md' | 'sm';
+  /** Visual surface variant of the card. @default 'default' */
+  variant?: 'default' | 'subtle' | 'outline' | 'ghost';
 }
 
 // -----------------------------------------------------------------------------
 // Card Root
 // -----------------------------------------------------------------------------
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, size = 'md', ...props }, ref) => (
+  ({ className, size = 'md', variant = 'default', ...props }, ref) => (
     <div
       ref={ref}
       // Only for the parts (group-data); the root's own styles don't depend on the size.
       data-size={size}
-      className={cn(
-        // Base styles: rounded corners, border, background color, shadow
-        'group/card rounded-box border border-base-300 bg-base-100 text-base-content shadow-sm',
-        className,
-      )}
+      className={cn(cardVariants({ variant }), className)}
       {...props}
     />
   ),
