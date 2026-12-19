@@ -15,6 +15,9 @@
 - **`ProgressRing`**: acepta `children?: React.ReactNode` centrado dentro del anillo para métricas compuestas (ej. `38 / 50`, `01:30`).
 - **`DataTable`**: nuevas props opcionales `toolbar`, `hideSearch`, `enableRowSelection`, `rowSelection`, `onRowSelectionChange`, `getRowId`, `selectAllLabel`, `selectRowLabel`, `loading`, `loadingRowCount`, `pageSize`, `manualPagination`, `pageCount`, `pagination` y `onPaginationChange`.
 - **`Checkbox`**: soporte visual para estado `indeterminate` (`data-[state=indeterminate]` con `MinusIcon`).
+- **`SearchBar`** (`'use client'`): barra de búsqueda basada en `Input` con `type="search"`, `MagnifyingGlassIcon`, botón accesible para limpiar (`clearable`, `clearLabel = 'Clear search'`), `debounceMs`, `onValueChange`, `onSearch` y `loading`.
+- **`SegmentedControl`** (`'use client'`): selector exclusivo accesible (2–5 opciones) sobre `@radix-ui/react-toggle-group` (`type="single"`), sin deselección accidental, soporte para íconos, `size?: 'sm' | 'md'` (`md` = 44px) y `fullWidth`.
+- **`ListItem`** (server-safe): primitiva de fila con slots `leading`, `title`, `subtitle`, `trailing`, `divider`, `dense` y `disabled`, y unión discriminada estática (`<div>`), botón (`interactive: true` + `onClick`) o enlace (`href`) con altura táctil mínima de 44px.
 
 ### Fixed
 

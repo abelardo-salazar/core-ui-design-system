@@ -33,12 +33,15 @@ export * from './components/Image';
 export * from './components/ImageUploader';
 export * from './components/Input';
 export * from './components/Layout'; // Container, Separator, SkipToContent
+export * from './components/ListItem';
 export * from './components/Popover';
 export * from './components/Progress';
 export * from './components/ProgressRing';
 export * from './components/QuantityStepper';
 export * from './components/RadioGroup';
 export * from './components/ScrollRow';
+export * from './components/SearchBar';
+export * from './components/SegmentedControl';
 export * from './components/Select';
 export * from './components/Sheet';
 export * from './components/Skeleton';
