@@ -18,6 +18,10 @@
 - **`SearchBar`** (`'use client'`): barra de búsqueda basada en `Input` con `type="search"`, `MagnifyingGlassIcon`, botón accesible para limpiar (`clearable`, `clearLabel = 'Clear search'`), `debounceMs`, `onValueChange`, `onSearch` y `loading`.
 - **`SegmentedControl`** (`'use client'`): selector exclusivo accesible (2–5 opciones) sobre `@radix-ui/react-toggle-group` (`type="single"`), sin deselección accidental, soporte para íconos, `size?: 'sm' | 'md'` (`md` = 44px) y `fullWidth`.
 - **`ListItem`** (server-safe): primitiva de fila con slots `leading`, `title`, `subtitle`, `trailing`, `divider`, `dense` y `disabled`, y unión discriminada estática (`<div>`), botón (`interactive: true` + `onClick`) o enlace (`href`) con altura táctil mínima de 44px.
+- **`AppShell`** (`'use client'`): estructura responsiva de aplicación con `AppShell`, `AppShellSidebar`, `AppShellSidebarGroup`, `AppShellSidebarItem`, `AppShellHeader`, `AppShellMain`, `AppShellBottomBar` y `AppShellBottomBarAction`. Incluye sidebar colapsable en desktop (`md+`) con estado controlado/no controlado y barra inferior fija en mobile (`< md`) con `env(safe-area-inset-bottom)` y acción central destacada.
+- **`Stepper`** (`'use client'`): indicador de progreso multipaso (`Stepper`, `StepperItem`, `StepperContent`) en orientación `horizontal` o `vertical`, estados `completed | current | upcoming | error`, `aria-current="step"` y soporte opcional de pasos clicables (`onStepClick`).
+- **`ColorPicker`** (`'use client'`): selector accesible de swatches (`role="group"`, `aria-label`, botones de 44px con `aria-pressed`) con los 8 tokens semánticos por defecto (`primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error`, `neutral`) o lista personalizable.
+- **`IconPicker`** (`'use client'`): grilla accesible de íconos agnóstica de librería (`icons`, `columns`, `role="group"`, `aria-label`, botones de 44px con `aria-pressed`).
 
 ### Fixed
 
