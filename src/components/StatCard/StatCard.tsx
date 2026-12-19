@@ -50,15 +50,7 @@ export type StatCardProps = StatCardStaticProps | StatCardLinkProps | StatCardAs
  * Supports static display, native `<a href>`, or `asChild` with a router link.
  */
 const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
-  const {
-    label,
-    value,
-    delta,
-    deltaTone = 'neutral',
-    icon,
-    size = 'md',
-    className,
-  } = props;
+  const { label, value, delta, deltaTone = 'neutral', icon, size = 'md', className } = props;
 
   const isInteractive = Boolean(props.href || props.asChild);
   const rootClassName = cn(statCardVariants({ size, interactive: isInteractive }), className);
@@ -121,11 +113,7 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
     void _ac;
     void _ch;
     return (
-      <a
-        ref={ref as React.Ref<HTMLAnchorElement>}
-        className={rootClassName}
-        {...anchorProps}
-      >
+      <a ref={ref as React.Ref<HTMLAnchorElement>} className={rootClassName} {...anchorProps}>
         {content}
       </a>
     );

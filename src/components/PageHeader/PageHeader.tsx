@@ -15,11 +15,7 @@ const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
   ({ className, bordered = false, ...props }, ref) => (
     <header
       ref={ref}
-      className={cn(
-        'flex flex-col gap-3',
-        bordered && 'border-b border-base-300 pb-4',
-        className,
-      )}
+      className={cn('flex flex-col gap-3', bordered && 'border-b border-base-300 pb-4', className)}
       {...props}
     />
   ),
@@ -56,10 +52,7 @@ const PageHeaderTitle = React.forwardRef<HTMLHeadingElement, PageHeaderTitleProp
   ({ className, as: Component = 'h1', ...props }, ref) => (
     <Component
       ref={ref}
-      className={cn(
-        'text-2xl font-bold tracking-tight text-base-content sm:text-3xl',
-        className,
-      )}
+      className={cn('text-2xl font-bold tracking-tight text-base-content sm:text-3xl', className)}
       {...props}
     />
   ),

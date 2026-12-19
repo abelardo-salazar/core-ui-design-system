@@ -17,11 +17,10 @@ export interface SegmentedControlOption<T extends string = string> {
   disabled?: boolean;
 }
 
-export interface SegmentedControlProps<T extends string = string>
-  extends Omit<
-    React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>,
-    'type' | 'value' | 'defaultValue' | 'onValueChange' | 'children'
-  > {
+export interface SegmentedControlProps<T extends string = string> extends Omit<
+  React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>,
+  'type' | 'value' | 'defaultValue' | 'onValueChange' | 'children'
+> {
   /** Exclusive options to display (recommended: 2–5 items). */
   options: readonly SegmentedControlOption<T>[];
   /** Controlled selected value. */

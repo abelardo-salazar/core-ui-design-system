@@ -17,10 +17,7 @@ const DEFAULT_TITLE_BY_TONE: Record<OfflineBannerTone, string> = {
   degraded: 'Connection degraded',
 };
 
-export interface OfflineBannerProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  'title'
-> {
+export interface OfflineBannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Operational state tone. @default 'offline' */
   tone?: OfflineBannerTone;
   /** Primary status message. Defaults to a tone-specific message. */
@@ -73,13 +70,7 @@ const OfflineBanner = React.forwardRef<HTMLDivElement, OfflineBannerProps>(
       action !== undefined ? (
         action
       ) : onRetry ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          isLoading={isRetrying}
-          onClick={onRetry}
-        >
+        <Button type="button" variant="outline" size="sm" isLoading={isRetrying} onClick={onRetry}>
           {retryLabel}
         </Button>
       ) : undefined;

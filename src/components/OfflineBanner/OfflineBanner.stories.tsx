@@ -37,11 +37,7 @@ export const DefaultOffline: Story = {
 export const Tones: Story = {
   render: () => (
     <div className="flex flex-col">
-      <OfflineBanner
-        tone="offline"
-        title="Sin conexión"
-        description="Modo local activo."
-      />
+      <OfflineBanner tone="offline" title="Sin conexión" description="Modo local activo." />
       <OfflineBanner
         tone="cached"
         title="Mostrando datos en caché"
