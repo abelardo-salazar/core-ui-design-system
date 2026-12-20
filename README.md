@@ -1,11 +1,11 @@
 # Core UI Design System
 
-![Version](https://img.shields.io/badge/version-0.16.0-blue.svg)
+![Version](https://img.shields.io/badge/version-0.17.0-blue.svg)
 ![React](https://img.shields.io/badge/react-19.0.0+-61DAFB.svg)
 ![TypeScript](https://img.shields.io/badge/typescript-5.9+-3178C6.svg)
 ![Registry](https://img.shields.io/badge/registry-npm-CB3837.svg)
 
-**Última versión publicada:** `0.16.0`.
+**Última versión publicada:** `0.17.0`.
 
 **Storybook:** [abelardo-salazar.github.io/core-ui-design-system](https://abelardo-salazar.github.io/core-ui-design-system/). Documenta la última versión publicada, no lo que aún está sin publicar en `main`.
 
@@ -144,14 +144,16 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `Button`                                                                                                                                                                                                                           | No               |
 | `Calendar`                                                                                                                                                                                                                         | No               |
 | `Card`, `CardHeader`, `CardFooter`, `CardTitle`, `CardDescription`, `CardContent`                                                                                                                                                  | Sí               |
-| Todo el subpath `/charts` (`ChartContainer`, `ChartTooltipContent`, `ChartLegendContent`, `Sparkline` y los re-exports de recharts)                                                                                                | No               |
+| Todo el subpath `/charts` (`ChartContainer`, `ChartTooltipContent`, `ChartLegendContent`, `Sparkline`, `DonutChart` y los re-exports de recharts)                                                                                   | No               |
 | `Checkbox`                                                                                                                                                                                                                         | No               |
 | `CheckboxField`                                                                                                                                                                                                                    | No               |
 | `ChecklistCard`                                                                                                                                                                                                                    | No               |
 | `Chip`                                                                                                                                                                                                                             | No               |
+| `ColorIconPicker`                                                                                                                                                                                                                  | No               |
 | `ColorPicker`, `DEFAULT_COLOR_SWATCHES`                                                                                                                                                                                            | No               |
 | `Combobox`                                                                                                                                                                                                                         | No               |
 | `ContextualHelp`                                                                                                                                                                                                                   | No               |
+| `CopyButton`                                                                                                                                                                                                                       | No               |
 | `DataTable`                                                                                                                                                                                                                        | No               |
 | `DatePicker`                                                                                                                                                                                                                       | No               |
 | `DateRangePicker`                                                                                                                                                                                                                  | No               |
@@ -159,12 +161,14 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuGroup`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` | No               |
 | `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`                                                                                                                                    | Sí               |
 | `FileInput`                                                                                                                                                                                                                        | No               |
+| `FilterBar`                                                                                                                                                                                                                        | No               |
 | `FormField`                                                                                                                                                                                                                        | Sí               |
 | `IconBadge`                                                                                                                                                                                                                        | Sí               |
 | `IconPicker`                                                                                                                                                                                                                       | No               |
 | `Image`                                                                                                                                                                                                                            | No               |
 | `ImageUploader`                                                                                                                                                                                                                    | No               |
 | `Input`                                                                                                                                                                                                                            | No               |
+| `Kbd`                                                                                                                                                                                                                              | Sí               |
 | `Container`                                                                                                                                                                                                                        | Sí               |
 | `Separator`                                                                                                                                                                                                                        | Sí               |
 | `SkipToContent`                                                                                                                                                                                                                    | Sí               |
@@ -181,6 +185,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `RadioGroup`, `RadioGroupItem`, `RadioCard`                                                                                                                                                                                        | No               |
 | `ScrollRow`, `ScrollRowItem`                                                                                                                                                                                                       | No               |
 | `SearchBar`                                                                                                                                                                                                                        | No               |
+| `SegmentedBar`                                                                                                                                                                                                                     | Sí               |
 | `SegmentedControl`                                                                                                                                                                                                                 | No               |
 | `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton`                                                         | No               |
 | `SelectField`                                                                                                                                                                                                                      | No               |
@@ -189,6 +194,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `Slider`                                                                                                                                                                                                                           | No               |
 | Todo el subpath `/tour` (`SpotlightTour`)                                                                                                                                                                                          | No               |
 | `StatCard`                                                                                                                                                                                                                         | Sí               |
+| `StateBoundary`                                                                                                                                                                                                                    | Sí               |
 | `Stepper`, `StepperItem`, `StepperContent`                                                                                                                                                                                         | No               |
 | `Switch`                                                                                                                                                                                                                           | No               |
 | `SwitchField`                                                                                                                                                                                                                      | No               |
@@ -199,7 +205,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `Toast`                                                                                                                                                                                                                            | No               |
 | `Toggle`                                                                                                                                                                                                                           | No               |
 | `ToggleGroup`, `ToggleGroupItem`                                                                                                                                                                                                   | No               |
-| `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`                                                                                                                                                                   | No               |
+| `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`, `ActionTooltip`                                                                                                                                                  | No               |
 | `Heading`, `Text`                                                                                                                                                                                                                  | Sí               |
 | `VisuallyHidden`                                                                                                                                                                                                                   | Sí               |
 
