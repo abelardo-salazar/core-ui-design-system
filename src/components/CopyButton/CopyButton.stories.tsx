@@ -21,6 +21,6 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const btn = canvas.getByRole('button', { name: 'Copy' });
     await userEvent.click(btn);
-    expect(canvas.getByText('Copied')).toBeInTheDocument();
+    expect(await canvas.findByText('Copied')).toBeInTheDocument();
   },
 };

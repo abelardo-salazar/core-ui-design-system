@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within, fn } from 'storybook/test';
+import { expect, userEvent, within, fn, waitFor } from 'storybook/test';
 import { CurrencyInput } from './CurrencyInput';
 import {
   Dialog,
@@ -139,7 +139,9 @@ export const InsideDialogEscapeBehavior: Story = {
     expect(body.getByRole('button', { name: 'Apply result' })).toBeInTheDocument();
 
     await userEvent.keyboard('{Escape}');
-    expect(body.queryByRole('button', { name: 'Apply result' })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(body.queryByRole('button', { name: 'Apply result' })).not.toBeInTheDocument();
+    });
     expect(body.getByRole('dialog')).toBeInTheDocument();
   },
 };
