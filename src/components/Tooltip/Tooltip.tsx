@@ -43,4 +43,68 @@ const TooltipContent = React.forwardRef<
 ));
 TooltipContent.displayName = TooltipPrimitive.Content.displayName;
 
-export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent };
+export interface ActionTooltipProps {
+  /** Content rendered inside the tooltip bubble. When empty/falsy, renders `children` unwrapped. */
+  content: React.ReactNode;
+  /** Single focusable trigger element. */
+  children: React.ReactElement;
+  side?: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>['side'];
+  align?: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>['align'];
+  sideOffset?: number;
+  delayDuration?: number;
+  /** When `true`, skips rendering the tooltip wrapper. */
+  disabled?: boolean;
+  contentClassName?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+/**
+ * Declarative shortcut for `<Tooltip><TooltipTrigger asChild>…</TooltipTrigger><TooltipContent>…</TooltipContent></Tooltip>`.
+ */
+function ActionTooltip({
+  content,
+  children,
+  side = 'top',
+  align = 'center',
+  sideOffset = 4,
+  delayDuration,
+  disabled = false,
+  contentClassName,
+  open,
+  defaultOpen,
+  onOpenChange,
+}: ActionTooltipProps) {
+  if (
+    disabled ||
+    content === null ||
+    content === undefined ||
+    content === false ||
+    content === ''
+  ) {
+    return children;
+  }
+
+  return (
+    <Tooltip
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+      delayDuration={delayDuration}
+    >
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        className={contentClassName}
+      >
+        {content}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+ActionTooltip.displayName = 'ActionTooltip';
+
+export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, ActionTooltip };

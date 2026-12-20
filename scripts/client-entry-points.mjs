@@ -61,4 +61,8 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/ContextualHelp/ContextualHelp.tsx',
   'src/components/ChecklistCard/ChecklistCard.tsx',
   'src/components/SpotlightTour/SpotlightTour.tsx',
+  'src/components/ColorIconPicker/ColorIconPicker.tsx',
+  'src/components/Chart/DonutChart.tsx',
+  'src/components/FilterBar/FilterBar.tsx',
+  'src/components/CopyButton/CopyButton.tsx',
 ];

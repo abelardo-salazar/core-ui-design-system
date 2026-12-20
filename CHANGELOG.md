@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.17.0] - 2026-12-20
+
+### Added
+
+- **`CurrencyInput` (modo calculadora)**: parser aritmético recursivo puro (`+`, `-`, `*`, `/`, `×`, `÷`, paréntesis, unarios y coma/punto decimal, sin `eval` ni `new Function`), vista previa en vivo (`aria-live="polite"`), evaluación en `Enter` (sin `submit` del form padre) y `onBlur`, `Popover` con teclado 4×5 (`z-[60]` para uso seguro dentro de `Dialog`), chips opcionales `references`, y props `locale`, `allowZero`, `formatPreview` y `labels` i18n.
+- **`StateBoundary`** (server-safe): wrapper agnóstico de dominio para estados `'ready' | 'loading' | 'empty' | 'error' | 'offline'` componiendo `Skeleton` (`aria-busy`), `EmptyState`, `Alert` con reintento y `OfflineBanner` + `children`.
+- **`SegmentedBar`** (server-safe): barra horizontal multi-segmento accesible (`role="progressbar"`, tooltip nativo y leyenda opcional).
+- **`ActionTooltip`**: wrapper declarativo exportado desde `Tooltip` para evitar boilerplate en botones de ícono, manteniendo retrocompatibilidad total.
+- **`ColorIconPicker`** (`'use client'`): componente compuesto que combina `ColorPicker` e `IconPicker` con vista previa opcional.
+- **`DonutChart`** (subpath `./charts`, `'use client'`): gráfico de dona sobre Recharts con texto central DOM real (evitando `<Label position="center">` en `recharts@3.10.1`) y leyenda integrada.
+- **`FilterBar`** (`'use client'`): barra reutilizable de búsqueda (`SearchBar`), slot de filtros, chips activos (`Chip`), botón "Limpiar filtros" y contador opcional.
+- **`CopyButton`** (`'use client'`): botón con feedback visual transitorio (`CheckIcon` + `copiedLabel`), `aria-live="polite"` y manejo seguro de `navigator.clipboard`.
+- **`Kbd`** (server-safe): badge semántico `<kbd>` estilizado con tokens del DS para atajos de teclado.
+
 ## [0.16.0] - 2026-12-19
 
 ### Added
