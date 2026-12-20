@@ -232,31 +232,25 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
       },
     });
 
-    const [draft, setDraft] = React.useState<string>(() =>
-      formatPlainNumber(controlledValue, resolvedDecimalSeparator, resolvedThousandSeparator, precision),
+    const formattedControlled = formatPlainNumber(
+      controlledValue,
+      resolvedDecimalSeparator,
+      resolvedThousandSeparator,
+      precision,
     );
+
+    const [draft, setDraft] = React.useState<string>(formattedControlled);
     const [isFocused, setIsFocused] = React.useState(false);
     const [calcOpen, setCalcOpen] = React.useState(false);
     const [expressionError, setExpressionError] = React.useState<string | null>(null);
 
-    React.useEffect(() => {
-      if (!isFocused && !calcOpen) {
-        setDraft(
-          formatPlainNumber(
-            controlledValue,
-            resolvedDecimalSeparator,
-            resolvedThousandSeparator,
-            precision,
-          ),
-        );
-      }
-    }, [controlledValue, isFocused, calcOpen, resolvedDecimalSeparator, resolvedThousandSeparator, precision]);
+    const displayedDraft = isFocused || calcOpen ? draft : formattedControlled;
 
     const liveResult = React.useMemo(() => {
-      const trimmed = draft.trim();
+      const trimmed = displayedDraft.trim();
       if (!trimmed) return null;
       return evaluateCurrencyExpression(trimmed);
-    }, [draft]);
+    }, [displayedDraft]);
 
     const commitExpression = React.useCallback(
       (raw: string): boolean => {
@@ -335,7 +329,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
       );
     }
 
-    const showLivePreview = hasArithmeticOperator(draft) && liveResult !== null;
+    const showLivePreview = hasArithmeticOperator(displayedDraft) && liveResult !== null;
     const displayedError = error ?? expressionError;
     const resolvedVariant = displayedError ? 'error' : variant;
 
@@ -396,7 +390,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
             type="text"
             inputMode="decimal"
             disabled={disabled}
-            value={draft}
+            value={displayedDraft}
             aria-invalid={displayedError ? true : undefined}
             aria-describedby={
               [displayedError ? errorId : null, showLivePreview ? previewId : null]
@@ -407,7 +401,10 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
               setExpressionError(null);
               setDraft(event.target.value);
             }}
-            onFocus={() => setIsFocused(true)}
+            onFocus={() => {
+              setDraft(formattedControlled);
+              setIsFocused(true);
+            }}
             onBlur={(event) => {
               setIsFocused(false);
               if (!calcOpen) {
@@ -441,7 +438,15 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
                 {currency}
               </span>
             )}
-            <Popover open={calcOpen} onOpenChange={setCalcOpen}>
+            <Popover
+              open={calcOpen}
+              onOpenChange={(nextOpen) => {
+                if (nextOpen && !isFocused) {
+                  setDraft(formattedControlled);
+                }
+                setCalcOpen(nextOpen);
+              }}
+            >
               <PopoverTrigger asChild>
                 <button
                   type="button"

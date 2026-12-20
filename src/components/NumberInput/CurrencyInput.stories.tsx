@@ -37,28 +37,30 @@ export const Default: Story = {
   },
 };
 
+function CalculatorFormExample() {
+  const onSubmit = fn((e: React.FormEvent) => e.preventDefault());
+  const [val, setVal] = React.useState<number | null>(null);
+  return (
+    <form onSubmit={onSubmit} data-testid="amount-form" className="max-w-xs space-y-3">
+      <CurrencyInput
+        label="Total"
+        currency="$"
+        enableCalculator
+        value={val}
+        onValueChange={(next) => setVal(next)}
+        references={[
+          { id: 'tax', label: 'Tax', value: 16, hint: 'Standard tax' },
+          { id: 'fee', label: 'Fee', value: 5.5 },
+        ]}
+      />
+      <output data-testid="committed-value">{val ?? 'null'}</output>
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
 export const CalculatorExpressionInForm: Story = {
-  render: () => {
-    const onSubmit = fn((e: React.FormEvent) => e.preventDefault());
-    const [val, setVal] = React.useState<number | null>(null);
-    return (
-      <form onSubmit={onSubmit} data-testid="amount-form" className="max-w-xs space-y-3">
-        <CurrencyInput
-          label="Total"
-          currency="$"
-          enableCalculator
-          value={val}
-          onValueChange={(next) => setVal(next)}
-          references={[
-            { id: 'tax', label: 'Tax', value: 16, hint: 'Standard tax' },
-            { id: 'fee', label: 'Fee', value: 5.5 },
-          ]}
-        />
-        <output data-testid="committed-value">{val ?? 'null'}</output>
-        <button type="submit">Submit</button>
-      </form>
-    );
-  },
+  render: () => <CalculatorFormExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByLabelText('Total');
