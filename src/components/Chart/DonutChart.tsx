@@ -84,10 +84,7 @@ const DonutChart = React.forwardRef<HTMLDivElement, DonutChartProps>(
         className={cn('flex flex-col items-center gap-4', className)}
         {...props}
       >
-        <div
-          className="relative shrink-0"
-          style={{ width: size, height: size }}
-        >
+        <div className="relative shrink-0" style={{ width: size, height: size }}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie

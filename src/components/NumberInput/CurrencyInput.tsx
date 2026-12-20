@@ -100,7 +100,9 @@ function formatPlainNumber(
   const [intPart, decPart] = fixed.split('.');
   const formattedInt = thousand ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, thousand) : intPart;
   const sign = isNegative ? '-' : '';
-  return decPart !== undefined ? `${sign}${formattedInt}${decimal}${decPart}` : `${sign}${formattedInt}`;
+  return decPart !== undefined
+    ? `${sign}${formattedInt}${decimal}${decPart}`
+    : `${sign}${formattedInt}`;
 }
 
 function CalculatorIcon({ className }: { className?: string }) {
@@ -213,7 +215,14 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
           ? `${currency}${formatted}`
           : `${formatted} ${currency}`;
       },
-      [currency, currencyPosition, formatPreview, precision, resolvedDecimalSeparator, resolvedThousandSeparator],
+      [
+        currency,
+        currencyPosition,
+        formatPreview,
+        precision,
+        resolvedDecimalSeparator,
+        resolvedThousandSeparator,
+      ],
     );
 
     const generatedId = React.useId();
@@ -516,8 +525,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                         key.variant === 'primary' &&
                           'bg-primary text-primary-content hover:bg-primary/90',
-                        key.variant === 'op' &&
-                          'bg-base-200 text-base-content hover:bg-base-300',
+                        key.variant === 'op' && 'bg-base-200 text-base-content hover:bg-base-300',
                         key.variant === 'action' &&
                           'bg-base-200 text-base-content/80 hover:bg-base-300',
                         key.variant === 'digit' &&

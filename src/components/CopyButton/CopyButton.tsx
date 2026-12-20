@@ -99,9 +99,7 @@ const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
         ) : (
           <CopyIcon aria-hidden="true" className="h-4 w-4" />
         )}
-        {(copied || label) && (
-          <span aria-live="polite">{copied ? copiedLabel : label}</span>
-        )}
+        {(copied || label) && <span aria-live="polite">{copied ? copiedLabel : label}</span>}
       </Button>
     );
   },

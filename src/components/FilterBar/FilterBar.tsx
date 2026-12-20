@@ -103,7 +103,11 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
         </div>
 
         {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-1.5" role="list" aria-label="Active filters">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="list"
+            aria-label="Active filters"
+          >
             {activeFilters.map((filter) => (
               <div key={filter.id} role="listitem">
                 <Chip

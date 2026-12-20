@@ -16,19 +16,17 @@ export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
  * Semantic `<kbd>` badge styled with DS tokens for displaying keyboard shortcuts.
  * Server-safe: no hooks, no `'use client'`.
  */
-const Kbd = React.forwardRef<HTMLElement, KbdProps>(
-  ({ size = 'md', className, ...props }, ref) => (
-    <kbd
-      ref={ref}
-      className={cn(
-        'inline-flex items-center justify-center rounded border border-base-300 bg-base-200 font-mono font-medium leading-none text-base-content shadow-[0_1px_0_0_var(--color-base-300)]',
-        SIZE_CLASSES[size],
-        className,
-      )}
-      {...props}
-    />
-  ),
-);
+const Kbd = React.forwardRef<HTMLElement, KbdProps>(({ size = 'md', className, ...props }, ref) => (
+  <kbd
+    ref={ref}
+    className={cn(
+      'inline-flex items-center justify-center rounded border border-base-300 bg-base-200 font-mono font-medium leading-none text-base-content shadow-[0_1px_0_0_var(--color-base-300)]',
+      SIZE_CLASSES[size],
+      className,
+    )}
+    {...props}
+  />
+));
 
 Kbd.displayName = 'Kbd';
 

@@ -76,7 +76,13 @@ function ActionTooltip({
   defaultOpen,
   onOpenChange,
 }: ActionTooltipProps) {
-  if (disabled || content === null || content === undefined || content === false || content === '') {
+  if (
+    disabled ||
+    content === null ||
+    content === undefined ||
+    content === false ||
+    content === ''
+  ) {
     return children;
   }
 
@@ -88,7 +94,12 @@ function ActionTooltip({
       delayDuration={delayDuration}
     >
       <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side={side} align={align} sideOffset={sideOffset} className={contentClassName}>
+      <TooltipContent
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        className={contentClassName}
+      >
         {content}
       </TooltipContent>
     </Tooltip>

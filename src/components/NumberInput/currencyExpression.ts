@@ -1,6 +1,5 @@
 export type ExpressionResult =
-  | { ok: true; value: number }
-  | { ok: false; error: 'division-by-zero' | 'syntax' };
+  { ok: true; value: number } | { ok: false; error: 'division-by-zero' | 'syntax' };
 
 const OPERATOR_RE = /[+\-*/×÷]/;
 
@@ -21,11 +20,7 @@ export function hasArithmeticOperator(expr: string): boolean {
  * if only `,` appears, it is treated as the decimal separator.
  */
 function normalizeExpression(raw: string): string {
-  const cleaned = raw
-    .replace(/×/g, '*')
-    .replace(/÷/g, '/')
-    .replace(/−/g, '-')
-    .replace(/\s+/g, '');
+  const cleaned = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
 
   // Replace decimal/thousand separators token-by-token on numeric runs
   return cleaned.replace(/[\d.,]+/g, (num) => {

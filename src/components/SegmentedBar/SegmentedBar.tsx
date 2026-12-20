@@ -2,14 +2,7 @@ import * as React from 'react';
 import { cn } from '../../utils/cn';
 
 export type SegmentedBarTone =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error'
-  | 'neutral';
+  'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning' | 'error' | 'neutral';
 
 export interface SegmentedBarSegment {
   id: string;
@@ -80,20 +73,17 @@ const SegmentedBar = React.forwardRef<HTMLDivElement, SegmentedBarProps>(
         <div
           role="group"
           aria-label={ariaLabel}
-          className={cn(
-            'flex w-full overflow-hidden rounded-full bg-base-200',
-            SIZE_CLASSES[size],
-          )}
+          className={cn('flex w-full overflow-hidden rounded-full bg-base-200', SIZE_CLASSES[size])}
         >
           {safeSegments.map((seg) => {
             const pct = computedTotal > 0 ? Math.min(100, (seg.value / computedTotal) * 100) : 0;
             const roundedPct = Math.round(pct);
             const toneClass = seg.color ? undefined : TONE_CLASSES[seg.tone ?? 'primary'];
-            const valueText = formatValue
-              ? formatValue(seg.value, pct)
-              : `${roundedPct}%`;
+            const valueText = formatValue ? formatValue(seg.value, pct) : `${roundedPct}%`;
             const titleText =
-              typeof valueText === 'string' ? `${seg.label}: ${valueText}` : `${seg.label}: ${roundedPct}%`;
+              typeof valueText === 'string'
+                ? `${seg.label}: ${valueText}`
+                : `${seg.label}: ${roundedPct}%`;
 
             return (
               <div

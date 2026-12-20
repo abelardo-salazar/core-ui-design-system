@@ -1,5 +1,1 @@
-export {
-  FilterBar,
-  type FilterBarProps,
-  type FilterBarActiveFilter,
-} from './FilterBar';
+export { FilterBar, type FilterBarProps, type FilterBarActiveFilter } from './FilterBar';
