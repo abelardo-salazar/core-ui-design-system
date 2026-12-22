@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.0] - 2026-12-22
+
+### Added
+
+- **`QuickDateInput`** (`'use client'`): selector rápido de fechas frecuentes en un clic mediante pills accesibles (`role="radiogroup"`, roving `tabIndex` y navegación por teclado), mostrando el input nativo de fecha solo al elegir `"Otra..."` o cuando el valor inicial no coincide con ningún preset, con presets personalizables.
+- **`VisualRadioGroup`** (`'use client'`): grupo de radio visual reutilizable con variantes `grid` y `pills`, ícono y tinte de color por opción, colapso/expansión mediante `maxVisible` manteniendo visible la opción seleccionada, roving `tabIndex` y navegación por flechas omitiendo ítems deshabilitados.
+- **`IconPicker` y `ColorPicker`**: nueva prop opcional `fullWidth` (por defecto `false`) en ambos componentes y prop opcional `columns` en `ColorPicker`.
+
 ## [0.17.0] - 2026-12-20
 
 ### Added
