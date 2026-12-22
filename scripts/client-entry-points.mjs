@@ -65,4 +65,5 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/Chart/DonutChart.tsx',
   'src/components/FilterBar/FilterBar.tsx',
   'src/components/CopyButton/CopyButton.tsx',
+  'src/components/VisualRadioGroup/VisualRadioGroup.tsx',
 ];
