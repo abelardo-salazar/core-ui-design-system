@@ -47,6 +47,7 @@ export * from './components/Popover';
 export * from './components/Progress';
 export * from './components/ProgressRing';
 export * from './components/QuantityStepper';
+export * from './components/QuickDateInput';
 export * from './components/RadioGroup';
 export * from './components/ScrollRow';
 export * from './components/SearchBar';

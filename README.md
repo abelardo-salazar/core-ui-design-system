@@ -208,6 +208,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`, `ActionTooltip`                                                                                                                                                  | No               |
 | `Heading`, `Text`                                                                                                                                                                                                                  | Sí               |
 | `VisualRadioGroup`                                                                                                                                                                                                                 | No               |
+| `QuickDateInput`, `DEFAULT_QUICK_DATE_PRESETS`                                                                                                                                                                                     | No               |
 | `VisuallyHidden`                                                                                                                                                                                                                   | Sí               |
 
 ### Uso en WebView (Capacitor)
