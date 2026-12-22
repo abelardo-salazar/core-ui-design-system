@@ -28,6 +28,15 @@ export const DEFAULT_COLOR_SWATCHES: readonly ColorPickerOption[] = [
   { value: 'neutral', label: 'Neutral', swatchClassName: 'bg-neutral text-neutral-content' },
 ];
 
+const columnClasses = {
+  4: 'grid-cols-4',
+  5: 'grid-cols-5',
+  6: 'grid-cols-6',
+  8: 'grid-cols-8',
+} as const;
+
+export type ColorPickerColumns = keyof typeof columnClasses;
+
 export interface ColorPickerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** Swatch options to display. Defaults to the 8 semantic DS tokens. */
   colors?: readonly ColorPickerOption[];
@@ -37,6 +46,10 @@ export interface ColorPickerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   defaultValue?: string;
   /** Called when a color swatch is selected. */
   onValueChange?: (value: string) => void;
+  /** Number of grid columns. When omitted with `fullWidth`, swatches auto-fit evenly. */
+  columns?: ColorPickerColumns;
+  /** Distributes swatches evenly across the full container width using a grid. @default false */
+  fullWidth?: boolean;
   /** Accessible name for the color group. @default 'Color' */
   'aria-label'?: string;
   /** Disables all swatches. @default false */
@@ -54,6 +67,8 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
       value: valueProp,
       defaultValue,
       onValueChange,
+      columns,
+      fullWidth = false,
       'aria-label': ariaLabel = 'Color',
       disabled = false,
       className,
@@ -72,7 +87,19 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
         ref={ref}
         role="group"
         aria-label={ariaLabel}
-        className={cn('flex flex-wrap gap-2', className)}
+        className={cn(
+          fullWidth
+            ? cn(
+                'grid w-full justify-items-center gap-2',
+                columns
+                  ? columnClasses[columns]
+                  : 'grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))]',
+              )
+            : columns
+              ? cn('inline-grid justify-items-center gap-2', columnClasses[columns])
+              : 'flex flex-wrap gap-2',
+          className,
+        )}
         {...props}
       >
         {colors.map((option) => {

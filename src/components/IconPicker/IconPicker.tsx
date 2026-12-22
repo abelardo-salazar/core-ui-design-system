@@ -31,6 +31,8 @@ export interface IconPickerProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   onValueChange?: (value: string) => void;
   /** Number of grid columns. @default 4 */
   columns?: IconPickerColumns;
+  /** Stretches the grid and each icon button to fill the available container width. @default false */
+  fullWidth?: boolean;
   /** Accessible name for the icon group. @default 'Icon' */
   'aria-label'?: string;
   /** Disables all icon options. @default false */
@@ -49,6 +51,7 @@ const IconPicker = React.forwardRef<HTMLDivElement, IconPickerProps>(
       defaultValue,
       onValueChange,
       columns = 4,
+      fullWidth = false,
       'aria-label': ariaLabel = 'Icon',
       disabled = false,
       className,
@@ -67,7 +70,12 @@ const IconPicker = React.forwardRef<HTMLDivElement, IconPickerProps>(
         ref={ref}
         role="group"
         aria-label={ariaLabel}
-        className={cn('inline-grid gap-2', columnClasses[columns], className)}
+        className={cn(
+          fullWidth ? 'grid w-full' : 'inline-grid',
+          'gap-2',
+          columnClasses[columns],
+          className,
+        )}
         {...props}
       >
         {icons.map((item) => {
@@ -83,7 +91,8 @@ const IconPicker = React.forwardRef<HTMLDivElement, IconPickerProps>(
               disabled={isDisabled}
               onClick={() => setValue(item.value)}
               className={cn(
-                'inline-flex h-11 w-11 shrink-0 cursor-pointer select-none items-center justify-center rounded-md border transition-colors [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:h-5 [&_svg]:w-5',
+                'inline-flex h-11 shrink-0 cursor-pointer select-none items-center justify-center rounded-md border transition-colors [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:h-5 [&_svg]:w-5',
+                fullWidth ? 'w-full' : 'w-11',
                 isSelected
                   ? 'border-primary bg-primary/15 text-primary'
                   : 'border-base-300 bg-base-100 text-base-content hover:bg-base-200 enabled:active:bg-base-200',
