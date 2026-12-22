@@ -66,4 +66,5 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/FilterBar/FilterBar.tsx',
   'src/components/CopyButton/CopyButton.tsx',
   'src/components/VisualRadioGroup/VisualRadioGroup.tsx',
+  'src/components/QuickDateInput/QuickDateInput.tsx',
 ];
