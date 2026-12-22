@@ -207,6 +207,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `ToggleGroup`, `ToggleGroupItem`                                                                                                                                                                                                   | No               |
 | `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`, `ActionTooltip`                                                                                                                                                  | No               |
 | `Heading`, `Text`                                                                                                                                                                                                                  | Sí               |
+| `VisualRadioGroup`                                                                                                                                                                                                                 | No               |
 | `VisuallyHidden`                                                                                                                                                                                                                   | Sí               |
 
 ### Uso en WebView (Capacitor)

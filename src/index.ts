@@ -75,6 +75,7 @@ export * from './components/Toggle';
 export * from './components/ToggleGroup';
 export * from './components/Tooltip';
 export * from './components/Typography'; // Heading, Text
+export * from './components/VisualRadioGroup';
 export * from './components/VisuallyHidden';
 
 // Export utilities that are needed externally
