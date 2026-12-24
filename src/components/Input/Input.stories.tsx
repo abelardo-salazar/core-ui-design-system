@@ -256,15 +256,15 @@ export const DateType: Story = {
       const input = canvas.getByLabelText(label) as HTMLInputElement;
       await expect(input).toHaveAttribute('type', 'date');
       await expect(input.value).toBe('2026-12-24');
-      await expect(input.className.split(' ')).toContain('relative');
-      await expect(input.className.split(' ')).toContain('pr-10');
+      await expect(input.className.split(' ')).not.toContain('relative');
+      await expect(input.className.split(' ')).not.toContain('pr-10');
       await expect(input.className).toContain('[color-scheme:inherit]');
-      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:absolute');
-      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:right-3');
-      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:top-1/2');
-      await expect(input.className).toContain(
-        '[&::-webkit-calendar-picker-indicator]:-translate-y-1/2',
+      await expect(input.className).not.toContain(
+        '[&::-webkit-calendar-picker-indicator]:absolute',
       );
+      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:ml-auto');
+      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:my-0');
+      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:p-0');
     }
   },
 };
