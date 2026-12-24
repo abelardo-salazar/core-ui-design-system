@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.19.2] - 2026-12-24
+
+### Fixed
+
+- **Alineación vertical en Chromium del icono de calendario en inputs nativos de fecha/hora** (`src/tailwind.css`, `src/components/Input/Input.tsx`): reemplazado el posicionamiento absoluto (`position: absolute`, `top: 50%`, `transform: translateY(-50%)`) de `::-webkit-calendar-picker-indicator` por alineación en flujo nativo (`margin-left: auto`, `margin-top: 0`, `margin-bottom: 0`, `padding: 0`) eliminando `position: relative` y `padding-right: 2.5rem` de los inputs. En `Input`, los tipos fecha/hora usan `block` (en lugar de `flex`) para que Chromium mantenga el icono alineado a la derecha y centrado verticalmente junto al texto de la fecha en modo claro y oscuro.
+
 ## [0.19.1] - 2026-12-24
 
 ### Fixed
