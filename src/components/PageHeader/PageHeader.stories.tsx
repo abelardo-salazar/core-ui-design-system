@@ -7,6 +7,7 @@ import {
   PageHeaderActions,
   PageHeaderDescription,
   PageHeaderHeading,
+  PageHeaderInlineActions,
   PageHeaderRow,
   PageHeaderTitle,
 } from './PageHeader';
@@ -50,5 +51,32 @@ export const Default: Story = {
     await expect(canvas.getByRole('banner')).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 1, name: 'Asistentes' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Nuevo registro' })).toBeInTheDocument();
+  },
+};
+
+export const ResponsiveActions: Story = {
+  render: () => (
+    <PageHeader>
+      <PageHeaderRow>
+        <PageHeaderHeading>
+          <PageHeaderTitle as="h2">Movimientos</PageHeaderTitle>
+          <PageHeaderDescription>Acciones a ancho completo en mobile.</PageHeaderDescription>
+        </PageHeaderHeading>
+        <PageHeaderInlineActions>
+          <Button variant="ghost" size="sm">
+            Filtrar
+          </Button>
+        </PageHeaderInlineActions>
+        <PageHeaderActions fullWidthMobile>
+          <Button>Nuevo movimiento</Button>
+        </PageHeaderActions>
+      </PageHeaderRow>
+    </PageHeader>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const btn = canvas.getByRole('button', { name: 'Nuevo movimiento' });
+    await expect(btn.parentElement?.className).toContain('w-full');
+    await expect(btn.parentElement?.className).toContain('sm:w-auto');
   },
 };

@@ -156,7 +156,7 @@ const DonutChart = React.forwardRef<HTMLDivElement, DonutChartProps>(
                   </span>
                   <span className="shrink-0 font-medium text-base-content tabular-nums">
                     {formatValue(entry.value)}{' '}
-                    <span className="font-normal text-base-content/60">({pct}%)</span>
+                    <span className="font-normal text-base-content/70">({pct}%)</span>
                   </span>
                 </li>
               );

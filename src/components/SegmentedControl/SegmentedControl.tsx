@@ -1,25 +1,27 @@
 'use client';
 
 import * as React from 'react';
-import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
+import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
 import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '../../utils/cn';
 import {
   segmentedControlItemVariants,
   segmentedControlVariants,
   type SegmentedControlSize,
+  type SegmentedControlTone,
 } from './segmentedControlVariants';
 
 export interface SegmentedControlOption<T extends string = string> {
   value: T;
   label: React.ReactNode;
   icon?: React.ReactNode;
+  tone?: SegmentedControlTone;
   disabled?: boolean;
 }
 
 export interface SegmentedControlProps<T extends string = string> extends Omit<
-  React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>,
-  'type' | 'value' | 'defaultValue' | 'onValueChange' | 'children'
+  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>,
+  'value' | 'defaultValue' | 'onValueChange' | 'children'
 > {
   /** Exclusive options to display (recommended: 2–5 items). */
   options: readonly SegmentedControlOption<T>[];
@@ -29,8 +31,10 @@ export interface SegmentedControlProps<T extends string = string> extends Omit<
   defaultValue?: T;
   /** Called when the selected option changes. Never emits an empty string. */
   onValueChange?: (value: T) => void;
-  /** Control height (`sm` = 32px, `md` = 44px touch target). @default 'md' */
+  /** Control height (`sm` = 32px desktop / 44px mobile, `md` = 44px touch target). @default 'md' */
   size?: SegmentedControlSize;
+  /** Default semantic tone for the active option. @default 'default' */
+  tone?: SegmentedControlTone;
   /** Stretches the control and distributes options equally. @default false */
   fullWidth?: boolean;
 }
@@ -42,8 +46,10 @@ function SegmentedControlInner<T extends string = string>(
     defaultValue,
     onValueChange,
     size = 'md',
+    tone = 'default',
     fullWidth = false,
     className,
+    orientation = 'horizontal',
     ...props
   }: SegmentedControlProps<T>,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -57,10 +63,10 @@ function SegmentedControlInner<T extends string = string>(
   });
 
   return (
-    <ToggleGroupPrimitive.Root
+    <RadioGroupPrimitive.Root
       {...props}
       ref={ref}
-      type="single"
+      orientation={orientation}
       value={value}
       onValueChange={(next) => {
         if (next) setValue(next);
@@ -68,11 +74,15 @@ function SegmentedControlInner<T extends string = string>(
       className={cn(segmentedControlVariants({ fullWidth }), className)}
     >
       {options.map((option) => (
-        <ToggleGroupPrimitive.Item
+        <RadioGroupPrimitive.Item
           key={option.value}
           value={option.value}
           disabled={option.disabled}
-          className={segmentedControlItemVariants({ size, fullWidth })}
+          className={segmentedControlItemVariants({
+            size,
+            tone: option.tone ?? tone,
+            fullWidth,
+          })}
         >
           {option.icon !== undefined && option.icon !== null && (
             <span aria-hidden="true" className="inline-flex shrink-0 items-center">
@@ -80,9 +90,9 @@ function SegmentedControlInner<T extends string = string>(
             </span>
           )}
           {option.label}
-        </ToggleGroupPrimitive.Item>
+        </RadioGroupPrimitive.Item>
       ))}
-    </ToggleGroupPrimitive.Root>
+    </RadioGroupPrimitive.Root>
   );
 }
 

@@ -237,7 +237,7 @@ const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           )}
         >
           {prefix !== undefined && prefix !== null && (
-            <span className="shrink-0 select-none text-base-content/60" aria-hidden="true">
+            <span className="shrink-0 select-none text-base-content/70" aria-hidden="true">
               {prefix}
             </span>
           )}
@@ -260,7 +260,7 @@ const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           />
 
           {suffix !== undefined && suffix !== null && (
-            <span className="shrink-0 select-none text-base-content/60" aria-hidden="true">
+            <span className="shrink-0 select-none text-base-content/70" aria-hidden="true">
               {suffix}
             </span>
           )}

@@ -101,6 +101,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     // No button with disabled/readOnly: the field can't be edited, so it can't be cleared either.
     const showClear = !!clearable && !disabled && !readOnly;
+    const isDateLike =
+      props.type === 'date' ||
+      props.type === 'time' ||
+      props.type === 'datetime-local' ||
+      props.type === 'month' ||
+      props.type === 'week';
 
     const inputRef = React.useRef<HTMLInputElement | null>(null);
     const setRefs = React.useCallback(
@@ -140,7 +146,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {startIcon && (
             <div
               aria-hidden="true"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none [&_svg]:size-4"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/70 pointer-events-none [&_svg]:size-4"
             >
               {startIcon}
             </div>
@@ -165,6 +171,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               endIcon && 'pr-10!',
               // type="search" brings its own ✕ in WebKit/Blink: it's hidden so it isn't duplicated.
               showClear && 'peer [&::-webkit-search-cancel-button]:appearance-none',
+              isDateLike &&
+                'min-w-0 items-center [color-scheme:inherit] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-75 hover:[&::-webkit-calendar-picker-indicator]:opacity-100',
             )}
             {...props}
           />
@@ -176,7 +184,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               type="button"
               aria-label={clearLabel}
               onClick={handleClear}
-              className="absolute right-0 top-0 flex h-full aspect-square items-center justify-center rounded-btn text-base-content/50 transition-colors hover:text-base-content enabled:active:text-base-content [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary peer-placeholder-shown:hidden"
+              className="absolute right-0 top-0 flex h-full aspect-square items-center justify-center rounded-btn text-base-content/70 transition-colors hover:text-base-content enabled:active:text-base-content [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary peer-placeholder-shown:hidden"
             >
               <Cross2Icon aria-hidden="true" className="size-4" />
             </button>
@@ -185,7 +193,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {endIcon && (
             <div
               aria-hidden="true"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none [&_svg]:size-4"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/70 pointer-events-none [&_svg]:size-4"
             >
               {endIcon}
             </div>

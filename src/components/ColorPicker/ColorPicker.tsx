@@ -50,6 +50,8 @@ export interface ColorPickerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   columns?: ColorPickerColumns;
   /** Distributes swatches evenly across the full container width using a grid. @default false */
   fullWidth?: boolean;
+  /** Enables internal vertical scrolling (`max-h-60 overflow-y-auto`). @default false */
+  scrollable?: boolean;
   /** Accessible name for the color group. @default 'Color' */
   'aria-label'?: string;
   /** Disables all swatches. @default false */
@@ -69,6 +71,7 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
       onValueChange,
       columns,
       fullWidth = false,
+      scrollable = false,
       'aria-label': ariaLabel = 'Color',
       disabled = false,
       className,
@@ -98,6 +101,7 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
             : columns
               ? cn('inline-grid justify-items-center gap-2', columnClasses[columns])
               : 'flex flex-wrap gap-2',
+          scrollable && 'max-h-60 overflow-y-auto pr-1',
           className,
         )}
         {...props}

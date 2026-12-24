@@ -39,8 +39,11 @@ function revealTrigger(list: HTMLElement, trigger: Element) {
 
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> & {
+    /** Stretches the list to 100% width on mobile with `flex-1` and `min-h-[44px]` triggers, keeping compact width on `sm+`. @default false */
+    fullWidthMobile?: boolean;
+  }
+>(({ className, fullWidthMobile = false, ...props }, ref) => {
   const listRef = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => listRef.current as HTMLDivElement);
 
@@ -86,8 +89,10 @@ const TabsList = React.forwardRef<
   return (
     <TabsPrimitive.List
       ref={listRef}
+      data-full-width-mobile={fullWidthMobile ? 'true' : undefined}
       className={cn(
-        'inline-flex max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-box bg-base-200 p-1 scroll-px-1',
+        'group/tabs-list max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-box bg-base-200 p-1 scroll-px-1',
+        fullWidthMobile ? 'flex w-full sm:inline-flex sm:w-auto' : 'inline-flex',
         '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className,
       )}
@@ -117,6 +122,8 @@ const TabsTrigger = React.forwardRef<
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
       'disabled:pointer-events-none disabled:opacity-50',
       'data-[state=active]:bg-primary data-[state=active]:text-primary-content',
+      'group-data-[full-width-mobile=true]/tabs-list:flex-1 group-data-[full-width-mobile=true]/tabs-list:min-h-[44px]',
+      'sm:group-data-[full-width-mobile=true]/tabs-list:flex-initial sm:group-data-[full-width-mobile=true]/tabs-list:min-h-0',
       className,
     )}
     {...props}
