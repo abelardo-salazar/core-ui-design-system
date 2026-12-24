@@ -171,8 +171,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               endIcon && 'pr-10!',
               // type="search" brings its own ✕ in WebKit/Blink: it's hidden so it isn't duplicated.
               showClear && 'peer [&::-webkit-search-cancel-button]:appearance-none',
-              isDateLike &&
-                'min-w-0 items-center [color-scheme:inherit] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-75 hover:[&::-webkit-calendar-picker-indicator]:opacity-100',
+              isDateLike && [
+                'relative min-w-0 items-center [color-scheme:inherit]',
+                !showClear && !endIcon && 'pr-10',
+                '[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:right-3 [&::-webkit-calendar-picker-indicator]:top-1/2 [&::-webkit-calendar-picker-indicator]:-translate-y-1/2 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-75 hover:[&::-webkit-calendar-picker-indicator]:opacity-100',
+              ],
             )}
             {...props}
           />

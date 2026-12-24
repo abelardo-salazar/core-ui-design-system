@@ -240,16 +240,31 @@ export const ClearableDisabledReadOnly: Story = {
 
 // 10. Native date input with theme-aware color-scheme and aligned calendar indicator.
 export const DateType: Story = {
-  args: {
-    label: 'Fecha de movimiento',
-    type: 'date',
-    defaultValue: '2026-12-24',
-  },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <div className="rounded-box bg-base-100 p-4 text-base-content">
+        <Input label="Fecha (claro)" type="date" defaultValue="2026-12-24" />
+      </div>
+      <div className="dark rounded-box bg-base-100 p-4 text-base-content">
+        <Input label="Fecha (oscuro)" type="date" defaultValue="2026-12-24" />
+      </div>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByLabelText('Fecha de movimiento') as HTMLInputElement;
-    await expect(input).toHaveAttribute('type', 'date');
-    await expect(input.value).toBe('2026-12-24');
-    await expect(input.className).toContain('[color-scheme:inherit]');
+    for (const label of ['Fecha (claro)', 'Fecha (oscuro)']) {
+      const input = canvas.getByLabelText(label) as HTMLInputElement;
+      await expect(input).toHaveAttribute('type', 'date');
+      await expect(input.value).toBe('2026-12-24');
+      await expect(input.className.split(' ')).toContain('relative');
+      await expect(input.className.split(' ')).toContain('pr-10');
+      await expect(input.className).toContain('[color-scheme:inherit]');
+      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:absolute');
+      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:right-3');
+      await expect(input.className).toContain('[&::-webkit-calendar-picker-indicator]:top-1/2');
+      await expect(input.className).toContain(
+        '[&::-webkit-calendar-picker-indicator]:-translate-y-1/2',
+      );
+    }
   },
 };

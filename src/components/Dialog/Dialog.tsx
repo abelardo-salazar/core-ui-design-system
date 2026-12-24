@@ -49,12 +49,12 @@ const DialogContent = React.forwardRef<
         adaptive
           ? [
               'fixed inset-x-0 bottom-0 top-auto left-0 z-50 flex w-full max-h-[90dvh] flex-col overflow-y-auto gap-4',
-              'rounded-t-box rounded-b-none border-t border-x border-base-300 bg-base-100 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-lg duration-200',
+              'rounded-t-box rounded-b-none border-t border-x border-base-300 bg-base-100 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] has-[[data-slot=dialog-footer]]:pb-0 shadow-lg duration-200',
               'data-[state=open]:animate-in data-[state=closed]:animate-out',
               'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
               'data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
               'sm:inset-auto sm:left-[50%] sm:top-[50%] sm:bottom-auto sm:grid sm:max-w-lg sm:max-h-[85dvh] sm:translate-x-[-50%] sm:translate-y-[-50%]',
-              'sm:rounded-box sm:border sm:p-6',
+              'sm:rounded-box sm:border sm:p-6 sm:has-[[data-slot=dialog-footer]]:pb-6',
               'sm:data-[state=closed]:zoom-out-95 sm:data-[state=open]:zoom-in-95',
               'sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]',
               'sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]',
@@ -92,14 +92,22 @@ const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 );
 DialogHeader.displayName = 'DialogHeader';
 
+/**
+ * Footer wrapper for dialog actions.
+ * When rendered inside a `<form>` child of an adaptive `DialogContent`, give the `<form>`
+ * vertical spacing (e.g. `flex flex-col gap-4`) so scrollable fields keep clear space above
+ * the sticky footer. Alternatively, place `DialogFooter` as a direct child of `DialogContent`
+ * and associate the submit button with `form="<id>"`.
+ */
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
+    data-slot="dialog-footer"
     className={cn(
-      'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2',
-      'group-data-[adaptive=true]/dialog:sticky group-data-[adaptive=true]/dialog:bottom-0 group-data-[adaptive=true]/dialog:mt-auto',
-      'group-data-[adaptive=true]/dialog:-mx-6 group-data-[adaptive=true]/dialog:-mb-6 group-data-[adaptive=true]/dialog:border-t group-data-[adaptive=true]/dialog:border-base-300',
+      'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-0 sm:space-x-2',
+      'group-data-[adaptive=true]/dialog:sticky group-data-[adaptive=true]/dialog:bottom-0 group-data-[adaptive=true]/dialog:z-10 group-data-[adaptive=true]/dialog:mt-auto group-data-[adaptive=true]/dialog:shrink-0',
+      'group-data-[adaptive=true]/dialog:-mx-6 group-data-[adaptive=true]/dialog:border-t group-data-[adaptive=true]/dialog:border-base-300',
       'group-data-[adaptive=true]/dialog:bg-base-100 group-data-[adaptive=true]/dialog:px-6 group-data-[adaptive=true]/dialog:pt-4 group-data-[adaptive=true]/dialog:pb-[calc(1rem+env(safe-area-inset-bottom))]',
-      'sm:group-data-[adaptive=true]/dialog:static sm:group-data-[adaptive=true]/dialog:mx-0 sm:group-data-[adaptive=true]/dialog:mb-0',
+      'sm:group-data-[adaptive=true]/dialog:static sm:group-data-[adaptive=true]/dialog:z-auto sm:group-data-[adaptive=true]/dialog:mx-0 sm:group-data-[adaptive=true]/dialog:mb-0',
       'sm:group-data-[adaptive=true]/dialog:border-t-0 sm:group-data-[adaptive=true]/dialog:bg-transparent sm:group-data-[adaptive=true]/dialog:p-0',
       className,
     )}

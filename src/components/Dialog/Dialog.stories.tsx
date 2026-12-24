@@ -169,3 +169,50 @@ export const AdaptiveBottomSheet: Story = {
     await expect(dialog.className).toContain('group/dialog');
   },
 };
+
+export const AdaptiveLongFormWithFooter: Story = {
+  render: () => (
+    <Dialog defaultOpen>
+      <DialogContent adaptive>
+        <DialogHeader>
+          <DialogTitle>Editar categoría</DialogTitle>
+          <DialogDescription>
+            Formulario largo en bottom-sheet adaptativo con footer sticky sin recorte de la última
+            fila.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="flex flex-col gap-4">
+          {Array.from({ length: 10 }, (_, index) => (
+            <Input
+              key={index}
+              label={`Campo ${index + 1}`}
+              placeholder={`Valor ${index + 1}`}
+              defaultValue={index === 9 ? 'Última fila' : undefined}
+            />
+          ))}
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="ghost">Cancelar</Button>
+            </DialogClose>
+            <Button type="submit">Guardar</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async () => {
+    const dialog = await within(document.body).findByRole('dialog');
+    await expect(dialog).toHaveAttribute('data-adaptive', 'true');
+    await expect(dialog.className).toContain('has-[[data-slot=dialog-footer]]:pb-0');
+
+    const footer = dialog.querySelector('[data-slot="dialog-footer"]');
+    await expect(footer).toBeInTheDocument();
+    await expect(footer?.className).toContain('group-data-[adaptive=true]/dialog:sticky');
+    await expect(footer?.className).toContain('group-data-[adaptive=true]/dialog:bottom-0');
+    await expect(footer?.className).toContain('group-data-[adaptive=true]/dialog:shrink-0');
+    await expect(footer?.className).not.toContain('group-data-[adaptive=true]/dialog:-mb-6');
+
+    const lastInput = within(dialog).getByLabelText('Campo 10');
+    await expect(lastInput).toHaveValue('Última fila');
+  },
+};
