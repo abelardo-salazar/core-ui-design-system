@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1] - 2026-12-24
+
+### Fixed
+
+- **Alineación de icono en inputs nativos de fecha/hora** (`src/tailwind.css`, `src/components/Input/Input.tsx`): posicionamiento absoluto de `::-webkit-calendar-picker-indicator` en el borde derecho (`right: 0.75rem`, `top: 50%`, `transform: translateY(-50%)`) con `position: relative` y `padding-right: 2.5rem` / `pr-10` para `input[type='date'|'time'|'datetime-local'|'month'|'week']`, manteniendo `color-scheme: inherit`, `cursor: pointer` y el hover de opacidad en modo claro y oscuro.
+- **Recorte detrás del footer sticky en `DialogContent` adaptive** (`src/components/Dialog/Dialog.tsx`): añadido `data-slot="dialog-footer"`, eliminado `-mb-6`, añadidos `shrink-0 z-10 gap-2 sm:gap-0` en `DialogFooter` y `has-[[data-slot=dialog-footer]]:pb-0 sm:has-[[data-slot=dialog-footer]]:pb-6` en `DialogContent` adaptive para evitar que la última fila del contenido scrollable quede tapada detrás del footer sticky. Documentado en JSDoc de `DialogFooter` el uso dentro de un `<form>` hijo.
+
 ## [0.19.0] - 2026-12-24
 
 ### Added
