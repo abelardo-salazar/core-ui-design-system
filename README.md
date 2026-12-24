@@ -1,11 +1,11 @@
 # Core UI Design System
 
-![Version](https://img.shields.io/badge/version-0.18.0-blue.svg)
+![Version](https://img.shields.io/badge/version-0.19.0-blue.svg)
 ![React](https://img.shields.io/badge/react-19.0.0+-61DAFB.svg)
 ![TypeScript](https://img.shields.io/badge/typescript-5.9+-3178C6.svg)
 ![Registry](https://img.shields.io/badge/registry-npm-CB3837.svg)
 
-**Última versión publicada:** `0.18.0`.
+**Última versión publicada:** `0.19.0`.
 
 **Storybook:** [abelardo-salazar.github.io/core-ui-design-system](https://abelardo-salazar.github.io/core-ui-design-system/). Documenta la última versión publicada, no lo que aún está sin publicar en `main`.
 
@@ -176,7 +176,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `NavigationBar`, `NavigationBarItem`                                                                                                                                                                                               | Sí               |
 | `NumberInput`, `CurrencyInput`                                                                                                                                                                                                     | No               |
 | `OfflineBanner`                                                                                                                                                                                                                    | Sí               |
-| `PageHeader`, `PageHeaderRow`, `PageHeaderHeading`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`                                                                                                                | Sí               |
+| `PageHeader`, `PageHeaderRow`, `PageHeaderHeading`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`, `PageHeaderInlineActions`                                                                                     | Sí               |
 | `Pagination`, `PaginationContent`, `PaginationEllipsis`, `PaginationItem`, `PaginationLink`, `PaginationNext`, `PaginationPrevious`                                                                                                | Sí               |
 | `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`                                                                                                                                                                     | No               |
 | `Progress`                                                                                                                                                                                                                         | No               |
@@ -193,7 +193,7 @@ Importar desde el barrel principal es seguro en un Server Component; los subpath
 | `Skeleton`                                                                                                                                                                                                                         | Sí               |
 | `Slider`                                                                                                                                                                                                                           | No               |
 | Todo el subpath `/tour` (`SpotlightTour`)                                                                                                                                                                                          | No               |
-| `StatCard`                                                                                                                                                                                                                         | Sí               |
+| `StatCard`, `SummaryStatCard`                                                                                                                                                                                                      | Sí               |
 | `StateBoundary`                                                                                                                                                                                                                    | Sí               |
 | `Stepper`, `StepperItem`, `StepperContent`                                                                                                                                                                                         | No               |
 | `Switch`                                                                                                                                                                                                                           | No               |
