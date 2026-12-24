@@ -136,3 +136,36 @@ export const CustomCloseLabel: Story = {
     await expect(dialog).not.toHaveAttribute('closeLabel');
   },
 };
+
+export const AdaptiveBottomSheet: Story = {
+  render: () => (
+    <Dialog defaultOpen>
+      <DialogContent adaptive>
+        <DialogHeader>
+          <DialogTitle>Nueva transacción</DialogTitle>
+          <DialogDescription>
+            En mobile se muestra como bottom-sheet con footer sticky y safe-area inferior; en
+            desktop se centra como modal.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="py-4">
+          <Input label="Concepto" placeholder="Ej. Supermercado" />
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost">Cancelar</Button>
+          </DialogClose>
+          <Button type="submit">Guardar</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async () => {
+    const dialog = await within(document.body).findByRole('dialog');
+    await expect(dialog).toHaveAttribute('data-adaptive', 'true');
+    await expect(dialog.className).toContain('max-h-[90dvh]');
+    await expect(dialog.className).toContain('rounded-t-box');
+    await expect(dialog.className).toContain('bottom-0');
+    await expect(dialog.className).toContain('group/dialog');
+  },
+};

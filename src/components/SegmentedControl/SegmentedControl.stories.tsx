@@ -124,3 +124,39 @@ export const DisabledOption: Story = {
     await expect(disabledRadio).toBeDisabled();
   },
 };
+
+export const SemanticTones: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-4">
+      <SegmentedControl
+        tone="primary"
+        aria-label="Modo primary"
+        defaultValue="a"
+        options={[
+          { value: 'a', label: 'Mensual' },
+          { value: 'b', label: 'Anual' },
+        ]}
+      />
+      <SegmentedControl
+        aria-label="Tipo de movimiento"
+        defaultValue="income"
+        options={[
+          { value: 'income', label: 'Ingreso', tone: 'success' },
+          { value: 'expense', label: 'Gasto', tone: 'error' },
+        ]}
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getByRole('radiogroup', { name: 'Tipo de movimiento' });
+    const income = within(group).getByRole('radio', { name: 'Ingreso' });
+    const expense = within(group).getByRole('radio', { name: 'Gasto' });
+
+    await expect(income).toBeChecked();
+    await expect(income.className).toContain('data-[state=checked]:bg-success');
+    await userEvent.click(expense);
+    await expect(expense).toBeChecked();
+    await expect(expense.className).toContain('data-[state=checked]:bg-error');
+  },
+};

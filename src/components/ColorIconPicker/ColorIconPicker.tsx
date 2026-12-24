@@ -16,6 +16,8 @@ export interface ColorIconPickerProps extends React.HTMLAttributes<HTMLDivElemen
   defaultIcon?: string;
   onIconChange?: (icon: string) => void;
   columns?: IconPickerColumns;
+  fullWidth?: boolean;
+  scrollable?: boolean;
   colorLabel?: string;
   iconLabel?: string;
   showPreview?: boolean;
@@ -38,6 +40,8 @@ const ColorIconPicker = React.forwardRef<HTMLDivElement, ColorIconPickerProps>(
       defaultIcon,
       onIconChange,
       columns = 4,
+      fullWidth = false,
+      scrollable = false,
       colorLabel = 'Color',
       iconLabel = 'Icon',
       showPreview = true,
@@ -88,6 +92,8 @@ const ColorIconPicker = React.forwardRef<HTMLDivElement, ColorIconPickerProps>(
             colors={colors}
             value={color}
             onValueChange={setColor}
+            fullWidth={fullWidth}
+            scrollable={scrollable}
             aria-label={colorLabel}
             disabled={disabled}
           />
@@ -100,6 +106,8 @@ const ColorIconPicker = React.forwardRef<HTMLDivElement, ColorIconPickerProps>(
             value={icon}
             onValueChange={setIcon}
             columns={columns}
+            fullWidth={fullWidth}
+            scrollable={scrollable}
             aria-label={iconLabel}
             disabled={disabled}
           />

@@ -237,3 +237,19 @@ export const ClearableDisabledReadOnly: Story = {
     }
   },
 };
+
+// 10. Native date input with theme-aware color-scheme and aligned calendar indicator.
+export const DateType: Story = {
+  args: {
+    label: 'Fecha de movimiento',
+    type: 'date',
+    defaultValue: '2026-12-24',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByLabelText('Fecha de movimiento') as HTMLInputElement;
+    await expect(input).toHaveAttribute('type', 'date');
+    await expect(input.value).toBe('2026-12-24');
+    await expect(input.className).toContain('[color-scheme:inherit]');
+  },
+};

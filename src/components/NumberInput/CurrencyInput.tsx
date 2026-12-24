@@ -387,7 +387,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
           {currencyPosition === 'prefix' && currency && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 select-none text-sm text-base-content/60"
+              className="pointer-events-none absolute left-3 select-none text-sm text-base-content/70"
             >
               {currency}
             </span>
@@ -442,7 +442,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
             {currencyPosition === 'suffix' && currency && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none pr-0.5 text-sm text-base-content/60"
+                className="pointer-events-none select-none pr-0.5 text-sm text-base-content/70"
               >
                 {currency}
               </span>
@@ -591,7 +591,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
         )}
 
         {!displayedError && helperText && (
-          <p className="text-xs text-base-content/60">{helperText}</p>
+          <p className="text-xs text-base-content/70">{helperText}</p>
         )}
       </div>
     );

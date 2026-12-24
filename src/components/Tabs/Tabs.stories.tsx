@@ -344,3 +344,32 @@ export const RevealsOnResize: Story = {
     await waitFor(() => expectRevealed(list, last));
   },
 };
+
+// 11. fullWidthMobile: stretches to 100% width on mobile with flex-1 and min-h-[44px] triggers,
+// compact on sm+.
+export const FullWidthMobile: Story = {
+  render: () => (
+    <div className="w-[360px]">
+      <Tabs defaultValue="resumen">
+        <TabsList fullWidthMobile>
+          <TabsTrigger value="resumen">Resumen</TabsTrigger>
+          <TabsTrigger value="movimientos">Movimientos</TabsTrigger>
+        </TabsList>
+        <TabsContent value="resumen">Resumen mensual.</TabsContent>
+        <TabsContent value="movimientos">Lista de movimientos.</TabsContent>
+      </Tabs>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole('tablist');
+    const tab = canvas.getByRole('tab', { name: 'Resumen' });
+    await expect(list).toHaveAttribute('data-full-width-mobile', 'true');
+    await expect(list.className).toContain('w-full');
+    await expect(list.className).toContain('sm:inline-flex');
+    await expect(tab.className).toContain('group-data-[full-width-mobile=true]/tabs-list:flex-1');
+    await expect(tab.className).toContain(
+      'group-data-[full-width-mobile=true]/tabs-list:min-h-[44px]',
+    );
+  },
+};

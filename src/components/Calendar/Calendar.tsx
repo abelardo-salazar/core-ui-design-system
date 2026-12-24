@@ -81,7 +81,7 @@ function CalendarPreviousButton({ className, children, ...props }: PreviousMonth
     <button
       className={cn(
         buttonVariants({ variant: 'outline' }),
-        'h-7 w-7 p-0 text-base-content/60 hover:text-base-content not-disabled:not-aria-disabled:active:text-base-content',
+        'h-7 w-7 p-0 text-base-content/70 hover:text-base-content not-disabled:not-aria-disabled:active:text-base-content',
         NAV_BUTTON_HIT_AREA,
         className,
       )}
@@ -97,7 +97,7 @@ function CalendarNextButton({ className, children, ...props }: NextMonthButtonPr
     <button
       className={cn(
         buttonVariants({ variant: 'outline' }),
-        'h-7 w-7 p-0 text-base-content/60 hover:text-base-content not-disabled:not-aria-disabled:active:text-base-content',
+        'h-7 w-7 p-0 text-base-content/70 hover:text-base-content not-disabled:not-aria-disabled:active:text-base-content',
         NAV_BUTTON_HIT_AREA,
         className,
       )}

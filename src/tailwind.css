@@ -74,6 +74,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --palette-navy: #302b6e;
     --palette-navy-dark: #28245b;
     --palette-lavender: #b7b1ff;
@@ -219,6 +220,29 @@
 
   html {
     font-family: var(--font-sans);
+  }
+  input[type='date'],
+  input[type='time'],
+  input[type='datetime-local'],
+  input[type='month'],
+  input[type='week'] {
+    color-scheme: inherit;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator,
+  input[type='month']::-webkit-calendar-picker-indicator,
+  input[type='week']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity var(--duration-fast, 150ms) var(--ease-default, ease-out);
+  }
+  input[type='date']::-webkit-calendar-picker-indicator:hover,
+  input[type='time']::-webkit-calendar-picker-indicator:hover,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator:hover,
+  input[type='month']::-webkit-calendar-picker-indicator:hover,
+  input[type='week']::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
   }
   body {
     background-color: var(--base-100);

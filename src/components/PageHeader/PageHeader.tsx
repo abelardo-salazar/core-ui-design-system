@@ -67,16 +67,33 @@ const PageHeaderDescription = React.forwardRef<
 ));
 PageHeaderDescription.displayName = 'PageHeaderDescription';
 
-const PageHeaderActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export interface PageHeaderActionsProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Expands action controls to full width on mobile (`< sm`) and resets to compact width on `sm+`. @default false */
+  fullWidthMobile?: boolean;
+}
+
+const PageHeaderActions = React.forwardRef<HTMLDivElement, PageHeaderActionsProps>(
+  ({ className, fullWidthMobile = false, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex shrink-0 flex-wrap items-center gap-2', className)}
+      className={cn(
+        'flex shrink-0 flex-wrap items-center gap-2',
+        fullWidthMobile && 'w-full sm:w-auto [&>*]:w-full sm:[&>*]:w-auto',
+        className,
+      )}
       {...props}
     />
   ),
 );
 PageHeaderActions.displayName = 'PageHeaderActions';
+
+const PageHeaderInlineActions = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('inline-flex shrink-0 items-center gap-1', className)} {...props} />
+));
+PageHeaderInlineActions.displayName = 'PageHeaderInlineActions';
 
 export {
   PageHeader,
@@ -85,4 +102,5 @@ export {
   PageHeaderTitle,
   PageHeaderDescription,
   PageHeaderActions,
+  PageHeaderInlineActions,
 };

@@ -16,6 +16,7 @@ const columnClasses = {
   4: 'grid-cols-4',
   5: 'grid-cols-5',
   6: 'grid-cols-6',
+  8: 'grid-cols-8',
 } as const;
 
 export type IconPickerColumns = keyof typeof columnClasses;
@@ -29,10 +30,12 @@ export interface IconPickerProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   defaultValue?: string;
   /** Called when an icon option is selected. */
   onValueChange?: (value: string) => void;
-  /** Number of grid columns. @default 4 */
+  /** Number of grid columns. When omitted with `fullWidth`, icons auto-fit evenly without orphan cells. */
   columns?: IconPickerColumns;
   /** Stretches the grid and each icon button to fill the available container width. @default false */
   fullWidth?: boolean;
+  /** Enables internal vertical scrolling (`max-h-60 overflow-y-auto`). @default false */
+  scrollable?: boolean;
   /** Accessible name for the icon group. @default 'Icon' */
   'aria-label'?: string;
   /** Disables all icon options. @default false */
@@ -50,8 +53,9 @@ const IconPicker = React.forwardRef<HTMLDivElement, IconPickerProps>(
       value: valueProp,
       defaultValue,
       onValueChange,
-      columns = 4,
+      columns,
       fullWidth = false,
+      scrollable = false,
       'aria-label': ariaLabel = 'Icon',
       disabled = false,
       className,
@@ -71,9 +75,15 @@ const IconPicker = React.forwardRef<HTMLDivElement, IconPickerProps>(
         role="group"
         aria-label={ariaLabel}
         className={cn(
-          fullWidth ? 'grid w-full' : 'inline-grid',
-          'gap-2',
-          columnClasses[columns],
+          fullWidth
+            ? cn(
+                'grid w-full gap-2',
+                columns
+                  ? columnClasses[columns]
+                  : 'grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))]',
+              )
+            : cn('inline-grid gap-2', columnClasses[columns ?? 4]),
+          scrollable && 'max-h-60 overflow-y-auto pr-1',
           className,
         )}
         {...props}

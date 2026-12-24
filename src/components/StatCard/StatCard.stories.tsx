@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 import { PersonIcon } from '@radix-ui/react-icons';
 import { StatCard } from './StatCard';
+import { SummaryStatCard } from './SummaryStatCard';
 
 const meta: Meta<typeof StatCard> = {
   title: 'Components/StatCard',
@@ -94,5 +95,26 @@ export const AsChildLink: Story = {
     const link = canvas.getByRole('link');
     await expect(link).toHaveAttribute('href', '#accesos');
     await expect(canvas.getByText('38')).toBeInTheDocument();
+  },
+};
+
+export const SummaryTotals: Story = {
+  render: () => (
+    <div className="grid w-80 gap-3">
+      <SummaryStatCard label="Balance del mes" value="$4,250.00" tone="primary" />
+      <SummaryStatCard
+        label="Ingresos"
+        value="+$6,100.00"
+        subtitle="12 movimientos"
+        tone="success"
+      />
+      <SummaryStatCard label="Gastos" value="-$1,850.00" tone="error" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const balance = canvas.getByText('$4,250.00');
+    await expect(balance.className).toContain('tabular-nums');
+    await expect(canvas.getByText('12 movimientos')).toBeInTheDocument();
   },
 };

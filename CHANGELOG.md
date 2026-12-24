@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.19.0] - 2026-12-24
+
+### Added
+
+- **`DialogContent` (`adaptive`)**: nueva prop opcional `adaptive` (por defecto `false`) para renderizar el diálogo como bottom-sheet anclado abajo en mobile (`< sm`) con bordes superiores redondeados, `max-h-[90dvh]`, `env(safe-area-inset-bottom)` y `DialogFooter` sticky, manteniendo el modal centrado en desktop (`sm+`).
+- **`Input` (`type="date"` y tipos fecha/hora)**: soporte nativo en `src/tailwind.css` (`color-scheme: light` / `dark` acorde al tema y estilo de `::-webkit-calendar-picker-indicator`) y alineación dedicada en `Input`.
+- **`TabsList` (`fullWidthMobile`)**: nueva prop opcional `fullWidthMobile` (por defecto `false`) para que en mobile ocupe el 100% del ancho con `flex-1` y `min-h-[44px]` en cada `TabsTrigger`, manteniéndose compacto en desktop (`sm:inline-flex sm:w-auto`).
+- **`PageHeader` (`PageHeaderActions` / `PageHeaderInlineActions`)**: soporte `fullWidthMobile` en `PageHeaderActions` y nuevo subcomponente `PageHeaderInlineActions` (server-safe) para acciones compactas de ícono.
+- **`SummaryStatCard`** (server-safe): nueva tarjeta compacta de total destacado exportada desde `StatCard` con `label`, `value` (`tabular-nums`), `subtitle?`, `icon?` y `tone` semántico (`neutral`, `primary`, `success`, `warning`, `error`).
+
+### Changed
+
+- **`SegmentedControl`**: migrado de `@radix-ui/react-toggle-group` a `@radix-ui/react-radio-group` (`role="radiogroup"` / `role="radio"`), con soporte de tonos semánticos (`default`, `primary`, `success`, `error`) a nivel de grupo u opción y objetivos táctiles `>= 44px` en mobile.
+- **`ColorPicker`, `IconPicker` y `ColorIconPicker`**: nueva prop opcional `scrollable` (por defecto `false`) sin scroll vertical interno ni `max-h` por defecto; `IconPicker` ahora permite omitir `columns` con `fullWidth` para auto-ajustar la grilla sin celdas huérfanas y añade soporte para `columns={8}`.
+- **Contraste WCAG AA**: ajuste de opacidades de textos secundarios e íconos informativos de `text-base-content/50` y `text-base-content/60` a `text-base-content/70` en `Input`, `Dialog`, `Calendar`, `DonutChart`, `ChecklistCard`, `CurrencyInput` y `NumberInput`.
+
 ## [0.18.0] - 2026-12-22
 
 ### Added
