@@ -92,3 +92,4 @@ export {
   type UseCollapsibleSelectionOptions,
   type UseCollapsibleSelectionResult,
 } from './hooks/useCollapsibleSelection';
+export { useKeyboardShortcut, type UseKeyboardShortcutOptions } from './hooks/useKeyboardShortcut';

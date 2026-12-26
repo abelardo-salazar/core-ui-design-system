@@ -107,4 +107,7 @@ function ActionTooltip({
 }
 ActionTooltip.displayName = 'ActionTooltip';
 
-export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, ActionTooltip };
+export type SimpleTooltipProps = ActionTooltipProps;
+const SimpleTooltip = ActionTooltip;
+
+export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, ActionTooltip, SimpleTooltip };
