@@ -164,6 +164,7 @@ export const AdaptiveBottomSheet: Story = {
     const dialog = await within(document.body).findByRole('dialog');
     await expect(dialog).toHaveAttribute('data-adaptive', 'true');
     await expect(dialog.className).toContain('max-h-[90dvh]');
+    await expect(dialog.className).toContain('[scrollbar-gutter:stable]');
     await expect(dialog.className).toContain('rounded-t-box');
     await expect(dialog.className).toContain('bottom-0');
     await expect(dialog.className).toContain('group/dialog');

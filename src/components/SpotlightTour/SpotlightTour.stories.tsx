@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../Button';
 import { SpotlightTour } from './SpotlightTour';
 
@@ -71,6 +71,15 @@ export const Default: Story = {
     await expect(within(dialog).getByText('Paso 1: Crea tu proyecto')).toBeInTheDocument();
     await expect(within(dialog).getByText('1 / 2')).toBeInTheDocument();
 
+    // Spotlight cutout uses fixed dark backdrop (not var(--color-neutral)) so it stays dark in dark mode
+    const overlay = dialog.parentElement;
+    const cutout = overlay?.querySelector<HTMLElement>('[style*="9999px"]');
+    await expect(cutout).toBeInTheDocument();
+    const inlineShadow = cutout?.getAttribute('style') ?? '';
+    await expect(inlineShadow).not.toContain('var(--color-neutral)');
+    await expect(inlineShadow).toContain('rgba(0, 0, 0, 0.6)');
+    await expect(inlineShadow).toContain('9999px');
+
     // Navigate forward with ArrowRight
     await userEvent.keyboard('{ArrowRight}');
     await expect(within(dialog).getByText('Paso 2: Invita a tu equipo')).toBeInTheDocument();
@@ -95,5 +104,24 @@ export const EscapeClosesTour: Story = {
     await body.findByRole('dialog', { name: 'Guided tour' });
     await userEvent.keyboard('{Escape}');
     await expect(body.queryByRole('dialog', { name: 'Guided tour' })).not.toBeInTheDocument();
+  },
+};
+
+export const DarkModeBackdrop: Story = {
+  render: () => (
+    <div className="dark">
+      <TourDemo />
+    </div>
+  ),
+  play: async () => {
+    const body = within(document.body);
+    await body.findByRole('dialog', { name: 'Guided tour' });
+    await waitFor(() => {
+      const cutout = document.querySelector<HTMLElement>('[style*="9999px"]');
+      expect(cutout).toBeInTheDocument();
+      const boxShadow = window.getComputedStyle(cutout!).boxShadow;
+      expect(boxShadow).toContain('rgba(0, 0, 0, 0.6)');
+      expect(boxShadow).not.toContain('255, 255, 255');
+    });
   },
 };

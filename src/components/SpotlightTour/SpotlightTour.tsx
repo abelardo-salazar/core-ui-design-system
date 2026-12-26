@@ -325,7 +325,7 @@ const SpotlightTour: React.FC<SpotlightTourProps> = ({
   return createPortal(
     <div className="fixed inset-0 z-50" aria-hidden={false}>
       {/* Interaction blocker */}
-      <div className={cn('fixed inset-0', !targetRect && 'bg-neutral/60')} aria-hidden="true" />
+      <div className={cn('fixed inset-0', !targetRect && 'bg-black/60')} aria-hidden="true" />
 
       {/* Spotlight cutout */}
       {targetRect && (
@@ -337,7 +337,7 @@ const SpotlightTour: React.FC<SpotlightTourProps> = ({
             left: targetRect.left - spotlightPadding,
             width: targetRect.width + spotlightPadding * 2,
             height: targetRect.height + spotlightPadding * 2,
-            boxShadow: '0 0 0 9999px color-mix(in oklab, var(--color-neutral) 60%, transparent)',
+            boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.6)',
           }}
         />
       )}

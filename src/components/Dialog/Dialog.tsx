@@ -48,7 +48,7 @@ const DialogContent = React.forwardRef<
         'group/dialog',
         adaptive
           ? [
-              'fixed inset-x-0 bottom-0 top-auto left-0 z-50 flex w-full max-h-[90dvh] flex-col overflow-y-auto gap-4',
+              'fixed inset-x-0 bottom-0 top-auto left-0 z-50 flex w-full max-h-[90dvh] flex-col overflow-y-auto [scrollbar-gutter:stable] gap-4',
               'rounded-t-box rounded-b-none border-t border-x border-base-300 bg-base-100 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] has-[[data-slot=dialog-footer]]:pb-0 shadow-lg duration-200',
               'data-[state=open]:animate-in data-[state=closed]:animate-out',
               'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
