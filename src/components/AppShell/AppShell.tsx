@@ -4,7 +4,11 @@ import * as React from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@radix-ui/react-icons';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { useControllableState } from '@radix-ui/react-use-controllable-state';
+import { type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
+import { Badge } from '../Badge/Badge';
+import { badgeVariants } from '../Badge/badgeVariants';
+import { SkipToContent } from '../Layout/SkipToContent';
 
 interface AppShellContextValue {
   collapsed: boolean;
@@ -27,6 +31,12 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultCollapsed?: boolean;
   /** Called when the desktop sidebar collapse state changes. */
   onCollapsedChange?: (collapsed: boolean) => void;
+  /** Optional href for the skip-to-content link. When provided (or when `skipToContentLabel` is set), renders `SkipToContent`. */
+  skipToContentHref?: string;
+  /** Optional label for the skip-to-content link. */
+  skipToContentLabel?: React.ReactNode;
+  /** Optional screen-reader-only route announcement rendered in an `aria-live="polite"` region. */
+  routeAnnouncement?: string;
 }
 
 /**
@@ -39,6 +49,9 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       collapsed: collapsedProp,
       defaultCollapsed = false,
       onCollapsedChange,
+      skipToContentHref,
+      skipToContentLabel,
+      routeAnnouncement,
       className,
       children,
       ...props
@@ -59,6 +72,8 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       [collapsed, setCollapsed],
     );
 
+    const showSkipLink = skipToContentHref !== undefined || skipToContentLabel !== undefined;
+
     return (
       <AppShellContext.Provider value={contextValue}>
         <div
@@ -70,6 +85,16 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
           )}
           {...props}
         >
+          {showSkipLink && (
+            <SkipToContent href={skipToContentHref ?? '#main-content'}>
+              {skipToContentLabel}
+            </SkipToContent>
+          )}
+          {routeAnnouncement !== undefined && (
+            <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+              {routeAnnouncement}
+            </div>
+          )}
           {children}
         </div>
       </AppShellContext.Provider>
@@ -195,6 +220,10 @@ const AppShellSidebarGroup = React.forwardRef<HTMLDivElement, AppShellSidebarGro
 );
 AppShellSidebarGroup.displayName = 'AppShellSidebarGroup';
 
+export type AppShellSidebarItemBadgeVariant = NonNullable<
+  VariantProps<typeof badgeVariants>['variant']
+>;
+
 export interface AppShellSidebarItemProps {
   /** Merges props into the single child element (e.g., a router Link). */
   asChild?: boolean;
@@ -206,6 +235,10 @@ export interface AppShellSidebarItemProps {
   active?: boolean;
   /** Optional trailing badge or counter (hidden visually when collapsed). */
   badge?: React.ReactNode;
+  /** Badge style variant when `badge` is rendered with `Badge`. */
+  badgeVariant?: AppShellSidebarItemBadgeVariant;
+  /** Accessible screen-reader-only description for the badge (announced even when collapsed). */
+  badgeSrLabel?: string;
   /** Disables interaction. */
   disabled?: boolean;
   className?: string;
@@ -223,6 +256,8 @@ const AppShellSidebarItem = React.forwardRef<HTMLElement, AppShellSidebarItemPro
       icon,
       active = false,
       badge,
+      badgeVariant,
+      badgeSrLabel,
       disabled = false,
       className,
       onClick,
@@ -236,6 +271,10 @@ const AppShellSidebarItem = React.forwardRef<HTMLElement, AppShellSidebarItemPro
     const Comp: React.ElementType = asChild ? Slot : href !== undefined ? 'a' : 'button';
     const buttonProps = !asChild && href === undefined ? { type: 'button' as const, disabled } : {};
     const anchorProps = !asChild && href !== undefined ? { href } : {};
+    const hasBadge = badge !== undefined && badge !== null;
+    const renderDsBadge =
+      hasBadge &&
+      (typeof badge === 'string' || typeof badge === 'number' || badgeVariant !== undefined);
 
     return (
       <Comp
@@ -268,9 +307,23 @@ const AppShellSidebarItem = React.forwardRef<HTMLElement, AppShellSidebarItemPro
         <Slottable>
           <span className={cn('min-w-0 flex-1 truncate', collapsed && 'sr-only')}>{children}</span>
         </Slottable>
-        {badge !== undefined && badge !== null && !collapsed && (
-          <span className="shrink-0">{badge}</span>
-        )}
+        {hasBadge &&
+          !collapsed &&
+          (renderDsBadge ? (
+            <Badge
+              variant={badgeVariant ?? 'default'}
+              size="sm"
+              className="shrink-0"
+              aria-hidden={badgeSrLabel ? 'true' : undefined}
+            >
+              {badge}
+            </Badge>
+          ) : (
+            <span className="shrink-0" aria-hidden={badgeSrLabel ? 'true' : undefined}>
+              {badge}
+            </span>
+          ))}
+        {hasBadge && badgeSrLabel && <span className="sr-only">{badgeSrLabel}</span>}
       </Comp>
     );
   },
@@ -329,6 +382,119 @@ const AppShellBottomBar = React.forwardRef<HTMLElement, AppShellBottomBarProps>(
 );
 AppShellBottomBar.displayName = 'AppShellBottomBar';
 
+export type AppShellBottomBarBadgeTone =
+  'default' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
+
+const BOTTOM_BAR_BADGE_TONE_CLASSES: Record<AppShellBottomBarBadgeTone, string> = {
+  default: 'bg-neutral text-neutral-content',
+  primary: 'bg-primary text-primary-content',
+  secondary: 'bg-secondary text-secondary-content',
+  info: 'bg-info text-info-content',
+  success: 'bg-success text-success-content',
+  warning: 'bg-warning text-warning-content',
+  error: 'bg-error text-error-content',
+};
+
+export interface AppShellBottomBarItemProps {
+  /** Merges props into the single child element (e.g., a router Link). */
+  asChild?: boolean;
+  /** Renders as an `<a>` link when provided. */
+  href?: string;
+  /** Icon element rendered above the label. */
+  icon?: React.ReactNode;
+  /** Visible navigation label. */
+  label: React.ReactNode;
+  /** Marks the current page with `aria-current="page"`. */
+  active?: boolean;
+  /** Numeric badge count; values `<= 0` are hidden and values `> 99` display as `99+`. */
+  badgeCount?: number;
+  /** Semantic tone for the badge. @default 'error' */
+  badgeTone?: AppShellBottomBarBadgeTone;
+  /** Accessible screen-reader-only description for the badge. */
+  badgeSrLabel?: string;
+  /** Disables interaction. */
+  disabled?: boolean;
+  className?: string;
+  onClick?: React.MouseEventHandler<HTMLElement>;
+  'aria-label'?: string;
+  children?: React.ReactNode;
+}
+
+const AppShellBottomBarItem = React.forwardRef<HTMLElement, AppShellBottomBarItemProps>(
+  (
+    {
+      asChild = false,
+      href,
+      icon,
+      label,
+      active = false,
+      badgeCount,
+      badgeTone = 'error',
+      badgeSrLabel,
+      disabled = false,
+      className,
+      onClick,
+      'aria-label': ariaLabel,
+      children,
+    },
+    ref,
+  ) => {
+    const Comp: React.ElementType = asChild ? Slot : href !== undefined ? 'a' : 'button';
+    const buttonProps = !asChild && href === undefined ? { type: 'button' as const, disabled } : {};
+    const anchorProps = !asChild && href !== undefined ? { href } : {};
+    const showBadge = badgeCount !== undefined && badgeCount > 0;
+    const badgeText = showBadge ? (badgeCount > 99 ? '99+' : String(badgeCount)) : undefined;
+
+    const innerContent = (
+      <>
+        <span className="relative inline-flex items-center justify-center">
+          {icon !== undefined && icon !== null && (
+            <span aria-hidden="true" className="inline-flex items-center [&_svg]:h-5 [&_svg]:w-5">
+              {icon}
+            </span>
+          )}
+          {showBadge && (
+            <span
+              aria-hidden={badgeSrLabel ? 'true' : undefined}
+              className={cn(
+                'absolute -right-2.5 -top-1.5 inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-4',
+                BOTTOM_BAR_BADGE_TONE_CLASSES[badgeTone],
+              )}
+            >
+              {badgeText}
+            </span>
+          )}
+        </span>
+        <span className="truncate">{label}</span>
+        {showBadge && badgeSrLabel && <span className="sr-only">{badgeSrLabel}</span>}
+      </>
+    );
+
+    return (
+      <Comp
+        ref={ref}
+        aria-current={active ? 'page' : undefined}
+        aria-disabled={disabled || undefined}
+        aria-label={ariaLabel}
+        onClick={disabled ? undefined : onClick}
+        className={cn(
+          'flex min-h-11 min-w-11 cursor-pointer select-none flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-xs font-medium transition-colors [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+          active
+            ? 'text-primary'
+            : 'text-base-content/70 hover:text-base-content not-disabled:not-aria-disabled:active:bg-base-200',
+          disabled && 'pointer-events-none opacity-50',
+          className,
+        )}
+        {...buttonProps}
+        {...anchorProps}
+      >
+        {asChild ? <Slottable>{children}</Slottable> : innerContent}
+      </Comp>
+    );
+  },
+);
+AppShellBottomBarItem.displayName = 'AppShellBottomBarItem';
+
 export interface AppShellBottomBarActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Merges props into the single child element. */
   asChild?: boolean;
@@ -361,5 +527,6 @@ export {
   AppShellHeader,
   AppShellMain,
   AppShellBottomBar,
+  AppShellBottomBarItem,
   AppShellBottomBarAction,
 };

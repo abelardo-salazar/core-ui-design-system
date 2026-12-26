@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { SegmentedBar } from './SegmentedBar';
+import { SegmentedBar, SegmentedProgressBar } from './SegmentedBar';
 
 const meta: Meta<typeof SegmentedBar> = {
   title: 'Data Display/SegmentedBar',
@@ -42,5 +42,52 @@ export const CustomColorsAndFormatter: Story = {
     const canvas = within(canvasElement);
     expect(canvas.getByText('$600 (60%)')).toBeInTheDocument();
     expect(canvas.getByText('$400 (40%)')).toBeInTheDocument();
+  },
+};
+
+export const ColorClassNameFormattedAndFootnote: Story = {
+  render: () => (
+    <SegmentedProgressBar
+      aria-label="Expense breakdown"
+      showLegend
+      footnote="Montos expresados en USD"
+      segments={[
+        {
+          id: 'ops',
+          label: 'Operación',
+          value: 70,
+          colorClassName: 'bg-emerald-500',
+          formattedValue: '$7,000',
+        },
+        {
+          id: 'mkt',
+          label: 'Marketing',
+          value: 30,
+          colorClassName: 'bg-amber-500',
+          formattedValue: '$3,000',
+        },
+      ]}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.getByRole('group', { name: 'Expense breakdown' })).toBeInTheDocument();
+    expect(canvas.getByText('$7,000')).toBeInTheDocument();
+    expect(canvas.getByText('$3,000')).toBeInTheDocument();
+    expect(canvas.getByText('Montos expresados en USD')).toBeInTheDocument();
+  },
+};
+
+export const EmptyState: Story = {
+  args: {
+    segments: [],
+    emptyMessage: 'Sin datos para este periodo.',
+    footnote: 'Agrega movimientos para ver la distribución.',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.getByText('Sin datos para este periodo.')).toBeInTheDocument();
+    expect(canvas.getByText('Agrega movimientos para ver la distribución.')).toBeInTheDocument();
+    expect(canvas.queryByRole('progressbar')).not.toBeInTheDocument();
   },
 };

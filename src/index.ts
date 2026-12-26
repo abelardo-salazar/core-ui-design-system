@@ -52,6 +52,7 @@ export * from './components/QuickDateInput';
 export * from './components/RadioGroup';
 export * from './components/ScrollRow';
 export * from './components/SearchBar';
+export * from './components/SectionCardHeader';
 export * from './components/SegmentedBar';
 export * from './components/SegmentedControl';
 export * from './components/Select';

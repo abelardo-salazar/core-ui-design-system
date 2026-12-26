@@ -16,6 +16,10 @@ interface StatCardBaseProps {
   deltaTone?: StatCardDeltaTone;
   /** Optional decorative icon rendered at the top-right. */
   icon?: React.ReactNode;
+  /** Optional auxiliary hint text shown below the delta. */
+  hint?: React.ReactNode;
+  /** Uses tabular numerals (`tabular-nums`) for the KPI value. @default true */
+  tabular?: boolean;
   /** Card density: `sm` (16px padding) or `md` (24px padding). @default 'md' */
   size?: 'sm' | 'md';
   className?: string;
@@ -50,7 +54,17 @@ export type StatCardProps = StatCardStaticProps | StatCardLinkProps | StatCardAs
  * Supports static display, native `<a href>`, or `asChild` with a router link.
  */
 const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
-  const { label, value, delta, deltaTone = 'neutral', icon, size = 'md', className } = props;
+  const {
+    label,
+    value,
+    delta,
+    deltaTone = 'neutral',
+    icon,
+    hint,
+    tabular = true,
+    size = 'md',
+    className,
+  } = props;
 
   const isInteractive = Boolean(props.href || props.asChild);
   const rootClassName = cn(statCardVariants({ size, interactive: isInteractive }), className);
@@ -61,7 +75,8 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
         <p className="text-sm font-medium text-base-content/70">{label}</p>
         <p
           className={cn(
-            'font-bold tracking-tight tabular-nums text-base-content',
+            'font-bold tracking-tight text-base-content',
+            tabular && 'tabular-nums',
             size === 'sm' ? 'text-2xl' : 'text-3xl',
           )}
         >
@@ -69,6 +84,9 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
         </p>
         {delta !== undefined && delta !== null && (
           <p className={cn(statCardDeltaVariants({ tone: deltaTone }))}>{delta}</p>
+        )}
+        {hint !== undefined && hint !== null && (
+          <p className="text-xs text-base-content/60">{hint}</p>
         )}
       </div>
       {icon !== undefined && icon !== null && (
@@ -97,6 +115,8 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
       delta: _d,
       deltaTone: _dt,
       icon: _i,
+      hint: _hint,
+      tabular: _tab,
       size: _s,
       className: _c,
       asChild: _ac,
@@ -108,6 +128,8 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
     void _d;
     void _dt;
     void _i;
+    void _hint;
+    void _tab;
     void _s;
     void _c;
     void _ac;
@@ -125,6 +147,8 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
     delta: _d,
     deltaTone: _dt,
     icon: _i,
+    hint: _hint,
+    tabular: _tab,
     size: _s,
     className: _c,
     asChild: _ac,
@@ -137,6 +161,8 @@ const StatCard = React.forwardRef<HTMLElement, StatCardProps>((props, ref) => {
   void _d;
   void _dt;
   void _i;
+  void _hint;
+  void _tab;
   void _s;
   void _c;
   void _ac;

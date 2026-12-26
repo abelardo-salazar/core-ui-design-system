@@ -73,12 +73,14 @@ export const Default: Story = {
 
     // Spotlight cutout uses fixed dark backdrop (not var(--color-neutral)) so it stays dark in dark mode
     const overlay = dialog.parentElement;
-    const cutout = overlay?.querySelector<HTMLElement>('[style*="9999px"]');
-    await expect(cutout).toBeInTheDocument();
-    const inlineShadow = cutout?.getAttribute('style') ?? '';
-    await expect(inlineShadow).not.toContain('var(--color-neutral)');
-    await expect(inlineShadow).toContain('rgba(0, 0, 0, 0.6)');
-    await expect(inlineShadow).toContain('9999px');
+    await waitFor(async () => {
+      const cutout = overlay?.querySelector<HTMLElement>('[style*="9999px"]');
+      await expect(cutout).toBeInTheDocument();
+      const inlineShadow = cutout?.getAttribute('style') ?? '';
+      await expect(inlineShadow).not.toContain('var(--color-neutral)');
+      await expect(inlineShadow).toContain('rgba(0, 0, 0, 0.6)');
+      await expect(inlineShadow).toContain('9999px');
+    });
 
     // Navigate forward with ArrowRight
     await userEvent.keyboard('{ArrowRight}');
