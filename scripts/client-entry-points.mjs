@@ -68,4 +68,7 @@ export const CLIENT_ENTRY_POINTS = [
   'src/components/VisualRadioGroup/VisualRadioGroup.tsx',
   'src/components/QuickDateInput/QuickDateInput.tsx',
   'src/components/ConfirmDialog/ConfirmDialog.tsx',
+  'src/components/TagChip/TagChip.tsx',
+  'src/components/TagFilterBar/TagFilterBar.tsx',
+  'src/components/TagSelector/TagSelector.tsx',
 ];
