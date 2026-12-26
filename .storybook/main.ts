@@ -28,6 +28,10 @@ const config: StorybookConfig = {
   // Missing names are fine: the Vitest plugin also runs this, on a config without these plugins.
   viteFinal: (viteConfig) => ({
     ...viteConfig,
+    build: {
+      ...viteConfig.build,
+      chunkSizeWarningLimit: 1500,
+    },
     plugins: withoutLibraryPlugins(viteConfig.plugins ?? []),
   }),
 };

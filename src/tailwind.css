@@ -132,7 +132,7 @@
     --base-content: var(--palette-gray-800);
 
     --info: var(--palette-blue);
-    --info-content: var(--palette-white);
+    --info-content: var(--palette-black);
     --success: var(--palette-green);
     --success-content: var(--palette-black);
     --warning: var(--palette-yellow);

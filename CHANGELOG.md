@@ -34,6 +34,8 @@
 - **Contraste WCAG AA y nombres accesibles**: ajustados placeholders y estado de error de `text-base-content/50` / `text-error/50` a `text-base-content/70` / `text-error-focus` en `Select`, `SelectField` y `Combobox`; propagado `aria-label`/`aria-labelledby` al thumb en `Slider`.
 - **`DonutChart`**: alineados los colores hex de fallback con la paleta de `src/tailwind.css`.
 - **Hooks RSC (`vite.config.ts`, `scripts/verify-client-directives.mjs`)**: preservada la directiva `'use client'` en `dist/hooks/useCollapsibleSelection.js` y `dist/hooks/useKeyboardShortcut.js` con guardia post-build.
+- **Contraste `--info-content` (`src/tailwind.css`, `src/tokens.json`)**: actualizado de `#ffffff` a `#000000` (5.71:1 sobre `#3b82f6`, WCAG AA) alineado con `core-ui-native`.
+- **`ScrollRow` (teclado)**: añadido `tabIndex={0}` y anillo de foco visible en el `<ul>` desplazable cuando `controls` es `false` para permitir desplazamiento por teclado.
 
 ## [0.19.2] - 2026-12-24
 

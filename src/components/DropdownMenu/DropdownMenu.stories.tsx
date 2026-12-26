@@ -130,12 +130,6 @@ export const KeyboardNavigation: Story = {
 // is reopened to confirm aria-checked instead of reading it at the moment of closing (avoids
 // flakiness from the Content's exit animation).
 export const CheckboxToggle: Story = {
-  // Radix marks the Storybook root `aria-hidden` while the portaled menu is open.
-  parameters: {
-    a11y: {
-      config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
-    },
-  },
   args: { onCheckedChange: fn() },
   render: (args) => <DropdownMenuDemo {...args} />,
   play: async ({ canvasElement, args }) => {
@@ -160,18 +154,14 @@ export const CheckboxToggle: Story = {
     menu = await body.findByRole('menu');
     checkboxItem = within(menu).getByRole('menuitemcheckbox', { name: 'Mostrar notificaciones' });
     await expect(checkboxItem).toHaveAttribute('aria-checked', 'true');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
   },
 };
 
 // 4. RadioGroupSelection: selection inside a RadioGroup, same reopening criterion
 // as CheckboxToggle.
 export const RadioGroupSelection: Story = {
-  // Radix marks the Storybook root `aria-hidden` while the portaled menu is open.
-  parameters: {
-    a11y: {
-      config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
-    },
-  },
   args: { onValueChange: fn() },
   render: (args) => <DropdownMenuDemo {...args} />,
   play: async ({ canvasElement, args }) => {
@@ -197,5 +187,7 @@ export const RadioGroupSelection: Story = {
     darkItem = within(menu).getByRole('menuitemradio', { name: 'Oscuro' });
     await expect(darkItem).toHaveAttribute('aria-checked', 'true');
     await expect(lightItem).toHaveAttribute('aria-checked', 'false');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
   },
 };
