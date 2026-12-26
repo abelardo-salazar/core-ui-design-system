@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`docs/PARITY-MATRIX.md`**: matriz de paridad Web ↔ Native (`core-ui-design-system` vs `core-ui-native`) con convenciones de plataforma, candidatos de alineación y divergencias intencionales.
+- **`docs/API.md`**: documentación detallada de API de componentes extraída de `README.md` para mantener el README principal conciso.
+- **`Button` (`loading`)**: nueva prop `loading?: boolean` alineada con `DataTable` y `SearchBar`; `isLoading` se mantiene como alias `@deprecated` retrocompatible hasta `v1.0.0`.
+- **`src/tokens.json`**: ampliado con `palette`, `dark.color`, `fontFamily` y `zIndex`.
+
+### Changed
+
+- **Build (`vite.config.ts`)**: externalizadas todas las `dependencies` y `peerDependencies` (incluidos subpaths) para eliminar `dist/node_modules/` (~1.86 MB) del artefacto publicado.
+- **`package.json`**: marcadas como `optional: true` en `peerDependenciesMeta` las 18 peer dependencies específicas de componentes (Radix UI, TanStack Table, `cmdk`, `sonner`) y limpiado `sideEffects` a `["**/*.css"]`.
+- **Storybook (`a11y.test`)**: promovido de `'todo'` a `'error'` para fallar CI ante violaciones de accesibilidad detectadas por axe-core.
+- **Guardia de bundle (`scripts/verify-bundle-size.mjs`)**: conectada en `ci.yml` y `release.yml`, verificando ausencia de `dist/node_modules/`, entrypoints (`index.js`, `charts.js`, `tour.js`, `locale.js`) y presupuesto total de `dist/`.
+- **Tokens (`src/tailwind.css`)**: `--shadow-sm/md/lg` movidos a `@theme` y eliminado el bloque `@media (prefers-reduced-motion: reduce)` duplicado.
+
+### Fixed
+
+- **Dark mode aislado (`src/tailwind.css`)**: eliminado `:root:has(.dark)` para que un contenedor `.dark` no invierta `:root` globalmente.
+- **`Button` (a11y)**: añadidos `aria-busy`, `data-loading` en ambas ramas (nativa y `asChild`) y `aria-hidden="true"` en spinner e íconos decorativos.
+- **Contraste WCAG AA y nombres accesibles**: ajustados placeholders y estado de error de `text-base-content/50` / `text-error/50` a `text-base-content/70` / `text-error-focus` en `Select`, `SelectField` y `Combobox`; propagado `aria-label`/`aria-labelledby` al thumb en `Slider`.
+- **`DonutChart`**: alineados los colores hex de fallback con la paleta de `src/tailwind.css`.
+
 ## [0.19.2] - 2026-12-24
 
 ### Fixed

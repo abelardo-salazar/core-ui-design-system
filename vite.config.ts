@@ -8,6 +8,15 @@ import { CLIENT_ENTRY_POINTS as CLIENT_ENTRY_POINTS_RELATIVE } from './scripts/c
 import { NOTICES_FILE, packageRoot, renderNotices } from './scripts/third-party-notices.mjs';
 import { FONTS_DIR, fontSourceFiles, renderPublishedFonts } from './scripts/fonts.mjs';
 
+const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8')) as {
+  dependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+};
+const EXTERNAL_PACKAGES = [
+  ...Object.keys(pkg.dependencies ?? {}),
+  ...Object.keys(pkg.peerDependencies ?? {}),
+];
+
 // Source files that declare 'use client' because they use React hooks directly
 // (Input, Textarea) or wrap Radix/Sonner primitives marked 'use client'.
 // Rollup, even with output.preserveModules, does not keep the directives of non-entry
@@ -170,33 +179,13 @@ export default defineConfig({
       // incompatible with a single UMD bundle. See the decision recorded in the migration.
     },
     rollupOptions: {
-      // ⚠️ CRITICAL: externalize the dependencies we don't want to bundle.
-      // The Radix/Sonner packages are now peerDependencies: the consumer
-      // resolves them from its own node_modules, where they keep their own
-      // 'use client' directive intact.
-      external: [
-        'react',
-        'react-dom',
-        'react/jsx-runtime',
-        '@radix-ui/react-accordion',
-        '@radix-ui/react-dialog',
-        '@radix-ui/react-dropdown-menu',
-        '@radix-ui/react-avatar',
-        '@radix-ui/react-checkbox',
-        '@radix-ui/react-select',
-        '@radix-ui/react-slider',
-        '@radix-ui/react-switch',
-        '@radix-ui/react-tooltip',
-        '@radix-ui/react-popover',
-        '@radix-ui/react-progress',
-        '@radix-ui/react-radio-group',
-        '@radix-ui/react-tabs',
-        '@radix-ui/react-toggle-group',
-        '@radix-ui/react-toggle',
-        'sonner',
-        '@tanstack/react-table',
-        'cmdk',
-      ],
+      // ⚠️ CRITICAL: externalize both `dependencies` and `peerDependencies` (and their subpaths
+      // such as `react/jsx-runtime`, `@daypicker/react/locale`, `date-fns/*`) so Rollup with
+      // `preserveModules: true` does not duplicate third-party code into `dist/node_modules/`.
+      // Consumers resolve dependencies via npm/pnpm/yarn and peerDependencies from their own
+      // node_modules (keeping `'use client'` directives intact on Radix/Sonner/etc.).
+      external: (id: string) =>
+        EXTERNAL_PACKAGES.some((name) => id === name || id.startsWith(`${name}/`)),
       plugins: [preserveUseClientDirective()],
       output: {
         preserveModules: true,

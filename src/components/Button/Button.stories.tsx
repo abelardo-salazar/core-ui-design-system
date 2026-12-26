@@ -25,6 +25,7 @@ const meta: Meta<typeof Button> = {
       control: 'radio',
       options: ['default', 'pill'],
     },
+    loading: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     fullWidth: { control: 'boolean' },
     asChild: {
@@ -144,6 +145,37 @@ export const Loading: Story = {
   args: {
     children: 'Guardando...',
     isLoading: true,
+    onClick: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button', { name: 'Guardando...' });
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await expect(button).toHaveAttribute('data-loading', 'true');
+    const spinner = button.querySelector('svg');
+    await expect(spinner).toHaveAttribute('aria-hidden', 'true');
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+export const LoadingUnifiedProp: Story = {
+  args: {
+    children: 'Guardando...',
+    loading: true,
+    onClick: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button', { name: 'Guardando...' });
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await expect(button).toHaveAttribute('data-loading', 'true');
+    const spinner = button.querySelector('svg');
+    await expect(spinner).toHaveAttribute('aria-hidden', 'true');
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 
@@ -349,8 +381,8 @@ export const FocusRingOnSurface: Story = {
     const offsetColor = () =>
       getComputedStyle(button).getPropertyValue('--tw-ring-offset-color').trim();
 
-    // Dark mode (without a .dark container in the render: :root:has(.dark) would darken the whole
-    // story). Without the base rule, the value would be Tailwind's initial-value (#fff).
+    // Dark mode overrides apply to `.dark` containers without polluting `:root`.
+    // Without the base rule, the value would be Tailwind's initial-value (#fff).
     await expect(readInTheme('dark', offsetColor)).toBe('#141414');
     await expect(readInTheme('light', offsetColor)).toBe('#ffffff');
 
@@ -373,5 +405,26 @@ export const IconLoading: Story = {
     const spinner = button.querySelector('svg');
     await expect(spinner).not.toBeNull();
     await expect(spinner?.getAttribute('class')?.split(' ')).not.toContain('mr-2');
+  },
+};
+
+// Scoped dark container: `.dark` must NOT leak to `:root` (previously caused by `:root:has(.dark)`).
+export const ScopedDarkContainer: Story = {
+  tags: ['real-css'],
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Button>Claro</Button>
+      <div className="dark rounded-box bg-base-100 p-4" data-testid="dark-scope">
+        <Button>Oscuro aislado</Button>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const darkScope = canvas.getByTestId('dark-scope');
+    await expect(getComputedStyle(darkScope).getPropertyValue('--base-100').trim()).toBe('#141414');
+    await expect(
+      getComputedStyle(document.documentElement).getPropertyValue('--base-100').trim(),
+    ).toBe('#ffffff');
   },
 };

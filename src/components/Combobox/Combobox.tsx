@@ -502,7 +502,7 @@ const ComboboxImpl = React.forwardRef<HTMLDivElement, ComboboxImplProps>(
           ) : (
             <span
               id={valueId}
-              className={cn('truncate', !selectedOptions.length && 'text-base-content/50')}
+              className={cn('truncate', !selectedOptions.length && 'text-base-content/70')}
             >
               {selectedText || placeholder}
             </span>

@@ -83,6 +83,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify bundle size
+        run: npm run verify:bundle-size
+
       # Compiles the npm pack tarball in a Tailwind v4 consumer that imports
       # ./tailwind.css. No network: builds the consumer from the tarball and node_modules.
       - name: Verify Tailwind consumer

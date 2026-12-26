@@ -104,6 +104,12 @@ export const Default: Story = {
 // 2. Own filter: ignoring case and accents, anywhere in the label and in the original
 // order.
 export const Filter: Story = {
+  // cmdk renders `CommandEmpty` inside `role="listbox"` with zero `role="option"` children.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-required-children', enabled: false }] },
+    },
+  },
   render: () => (
     <Field>
       <Combobox label="País" options={countries} />

@@ -12,13 +12,13 @@ export interface DonutChartDatum {
 }
 
 const DEFAULT_PALETTE = [
-  'var(--color-primary, #2563eb)',
-  'var(--color-success, #16a34a)',
-  'var(--color-warning, #d97706)',
-  'var(--color-info, #0284c7)',
-  'var(--color-secondary, #7c3aed)',
-  'var(--color-accent, #0d9488)',
-  'var(--color-error, #dc2626)',
+  'var(--color-primary, #302b6e)',
+  'var(--color-success, #22c55e)',
+  'var(--color-warning, #eab308)',
+  'var(--color-info, #3b82f6)',
+  'var(--color-secondary, #235e43)',
+  'var(--color-accent, #426020)',
+  'var(--color-error, #ef4444)',
 ];
 
 export interface DonutChartProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -107,9 +107,9 @@ const DonutChart = React.forwardRef<HTMLDivElement, DonutChartProps>(
                 formatter={(value) => formatValue(Number(value))}
                 contentStyle={{
                   borderRadius: '0.5rem',
-                  border: '1px solid var(--color-base-300, #e5e7eb)',
+                  border: '1px solid var(--color-base-300, #f3f4f6)',
                   backgroundColor: 'var(--color-base-100, #ffffff)',
-                  color: 'var(--color-base-content, #111827)',
+                  color: 'var(--color-base-content, #282524)',
                   fontSize: '0.75rem',
                 }}
               />

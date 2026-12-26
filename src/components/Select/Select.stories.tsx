@@ -23,7 +23,7 @@ type Story = StoryObj<typeof Select>;
 
 const SelectDemo = () => (
   <Select>
-    <SelectTrigger className="w-[180px]">
+    <SelectTrigger aria-label="Fruta" className="w-[180px]">
       <SelectValue placeholder="Elige una fruta" />
     </SelectTrigger>
     <SelectContent>

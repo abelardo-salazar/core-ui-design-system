@@ -83,6 +83,17 @@ const inCase = (name: string, selector: string) => `[data-case="${name}"] ${sele
 
 // 1. The components in the page flow.
 export const InlineElements: StoryObj = {
+  // Fixture renders tab triggers without panels and a scrollable list of swatches for tap-highlight checks.
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          { id: 'aria-valid-attr-value', enabled: false },
+          { id: 'scrollable-region-focusable', enabled: false },
+        ],
+      },
+    },
+  },
   render: () => (
     <div className="flex w-96 flex-col items-start gap-3">
       {redHighlight}
@@ -242,6 +253,12 @@ export const InlineElements: StoryObj = {
 
 // 2. SelectItem, in the open Select's portal.
 export const SelectOpen: StoryObj = {
+  // Radix marks the Storybook root `aria-hidden` while the portaled select is open.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
+    },
+  },
   render: () => (
     <Select defaultOpen>
       {redHighlight}
@@ -260,6 +277,12 @@ export const SelectOpen: StoryObj = {
 
 // 3. DropdownMenu items, in the open menu's portal.
 export const DropdownMenuOpen: StoryObj = {
+  // Radix marks the Storybook root `aria-hidden` while the portaled menu is open.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
+    },
+  },
   render: () => (
     <DropdownMenu defaultOpen>
       {redHighlight}

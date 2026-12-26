@@ -117,6 +117,12 @@ export const InvalidOrientation: Story = {
 // 6. Extra props reach the div, and they win over the computed role/data-orientation (the
 // consumer's props are spread last). className is merged with the variant classes.
 export const PropsPassThrough: Story = {
+  // This fixture asserts that arbitrary `aria-label` + `role` props pass through to the div.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-prohibited-attr', enabled: false }] },
+    },
+  },
   render: () => (
     <div data-testid="root" className="w-64">
       <Separator
