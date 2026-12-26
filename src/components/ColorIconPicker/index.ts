@@ -1,1 +1,5 @@
-export { ColorIconPicker, type ColorIconPickerProps } from './ColorIconPicker';
+export {
+  ColorIconPicker,
+  type ColorIconPickerLabels,
+  type ColorIconPickerProps,
+} from './ColorIconPicker';

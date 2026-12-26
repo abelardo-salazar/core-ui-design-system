@@ -31,6 +31,8 @@ export const Default: Story = {
     try {
       const canvas = within(canvasElement);
       const btn = canvas.getByRole('button', { name: 'Copy' });
+      expect(btn.className).toContain('pointer-coarse:after:min-h-11');
+      expect(btn.className).toContain('pointer-coarse:after:min-w-11');
       await userEvent.click(btn);
       expect(await canvas.findByText('Copied')).toBeInTheDocument();
       expect(copiedText).toBe('ACC-0012-3456');

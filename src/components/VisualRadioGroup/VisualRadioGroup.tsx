@@ -287,7 +287,7 @@ function VisualRadioGroupInner<T extends string = string>(
                 'cursor-pointer select-none border transition-colors [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
                 variant === 'grid'
                   ? 'flex flex-col items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-center [&_svg]:h-5 [&_svg]:w-5'
-                  : 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium [&_svg]:h-3.5 [&_svg]:w-3.5',
+                  : "relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium [&_svg]:h-3.5 [&_svg]:w-3.5 pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:rounded-full",
                 isSelected
                   ? hasCustomColor
                     ? 'text-base-content'
@@ -330,7 +330,7 @@ function VisualRadioGroupInner<T extends string = string>(
         <button
           type="button"
           onClick={toggleExpanded}
-          className="mt-2 cursor-pointer text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="relative mt-2 cursor-pointer text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2"
         >
           {expanded ? 'Ver menos' : `Ver más (+${hiddenCount})`}
         </button>

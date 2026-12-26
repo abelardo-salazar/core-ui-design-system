@@ -33,7 +33,7 @@ export const buttonVariants = cva(
       // scale is 32 / 44 / 48; lg differs from md by padding and text size, not
       // just by 4px of height.
       size: {
-        sm: 'h-8 px-3 text-xs',
+        sm: "h-8 px-3 text-xs relative pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2",
         md: 'h-11 px-4 py-2',
         lg: 'h-12 px-8 text-base',
         // 44x44 (Apple HIG) instead of the previous h-10 w-10 (40x40); the icon itself doesn't

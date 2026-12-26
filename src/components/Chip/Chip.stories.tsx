@@ -41,10 +41,11 @@ export const Toggleable: Story = {
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await expect(toggle).toHaveAttribute('data-state', 'off');
 
-    // Without a close button, the Toggle already reaches exactly the pill's edge through its own
-    // padding (pl-2.5/py-0.5); there's no dead strip to fix, so it doesn't generate ::after.
-    await expect(toggle.className.split(' ')).not.toContain('relative');
-    await expect(toggle.className).not.toContain("after:content-['']");
+    // Without a close button on desktop, the Toggle reaches the pill's edge through its own
+    // padding (no unconditional `after:content-['']`), while expanding to 44x44px on coarse pointers.
+    await expect(toggle.className.split(' ')).not.toContain("after:content-['']");
+    await expect(toggle.className).toContain('pointer-coarse:after:min-h-11');
+    await expect(toggle.className).toContain('pointer-coarse:after:min-w-11');
 
     await userEvent.click(toggle);
 

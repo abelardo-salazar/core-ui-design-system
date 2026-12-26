@@ -58,9 +58,12 @@ const CLOSE_BUTTON_SIZE: Record<ChipSize, string> = {
 // is unavoidable and fine" was the rule agreed for sm). md/lg do reach the border: they are new
 // sizes, with no historical commitment, and the task explicitly asks for the 1px border to
 // respond there.
+const COARSE_TOUCH_TARGET_OVERRIDE =
+  'pointer-coarse:after:inset-auto pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2';
+
 const CLOSE_BUTTON_HIT_AREA: Record<ChipSize, string> = {
-  sm: "relative after:content-[''] after:absolute after:rounded-r-full after:-top-0.5 after:-right-2.5 after:-bottom-0.5 after:left-0",
-  md: "relative after:content-[''] after:absolute after:rounded-r-full after:-top-px after:-right-px after:-bottom-px after:left-0",
+  sm: `relative after:content-[''] after:absolute after:rounded-r-full after:-top-0.5 after:-right-2.5 after:-bottom-0.5 after:left-0 ${COARSE_TOUCH_TARGET_OVERRIDE}`,
+  md: `relative after:content-[''] after:absolute after:rounded-r-full after:-top-px after:-right-px after:-bottom-px after:left-0 ${COARSE_TOUCH_TARGET_OVERRIDE}`,
   lg: "relative after:content-[''] after:absolute after:rounded-r-full after:-top-px after:-right-px after:-bottom-px after:left-0",
 };
 
@@ -131,11 +134,16 @@ const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(
     // and the corner, outside the visible silhouette).
     const toggleHitArea =
       size === 'sm'
-        ? onRemove &&
-          "relative after:content-[''] after:absolute after:rounded-l-full after:inset-x-0 after:-top-0.5 after:-bottom-0.5"
-        : onRemove
-          ? "relative after:content-[''] after:absolute after:rounded-l-full after:inset-x-0 after:-top-px after:-bottom-px"
-          : "relative after:content-[''] after:absolute after:rounded-full after:inset-x-0 after:-top-px after:-bottom-px";
+        ? onRemove
+          ? `relative after:content-[''] after:absolute after:rounded-l-full after:inset-x-0 after:-top-0.5 after:-bottom-0.5 ${COARSE_TOUCH_TARGET_OVERRIDE}`
+          : "relative pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:rounded-full pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2"
+        : size === 'md'
+          ? onRemove
+            ? `relative after:content-[''] after:absolute after:rounded-l-full after:inset-x-0 after:-top-px after:-bottom-px ${COARSE_TOUCH_TARGET_OVERRIDE}`
+            : `relative after:content-[''] after:absolute after:rounded-full after:inset-x-0 after:-top-px after:-bottom-px ${COARSE_TOUCH_TARGET_OVERRIDE}`
+          : onRemove
+            ? "relative after:content-[''] after:absolute after:rounded-l-full after:inset-x-0 after:-top-px after:-bottom-px"
+            : "relative after:content-[''] after:absolute after:rounded-full after:inset-x-0 after:-top-px after:-bottom-px";
 
     const body = isToggle ? (
       <TogglePrimitive.Root
