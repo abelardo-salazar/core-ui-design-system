@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './Tooltip';
+import { SimpleTooltip, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './Tooltip';
 import { Button } from '../Button';
 
 const meta: Meta<typeof Tooltip> = {
@@ -93,5 +93,39 @@ export const KeyboardFocus: Story = {
     await waitFor(() => expect(body.queryByRole('tooltip')).not.toBeInTheDocument(), {
       timeout: 2000,
     });
+  },
+};
+
+// 3. SimpleTooltipAlias: ergonomic alias of ActionTooltip wrapping Tooltip + Trigger + Content.
+export const SimpleTooltipAlias: Story = {
+  render: () => (
+    <TooltipProvider>
+      <div className="flex items-center gap-4">
+        <SimpleTooltip content="Atajo ergonómico" delayDuration={0}>
+          <Button variant="outline">Con tooltip</Button>
+        </SimpleTooltip>
+        <SimpleTooltip content="No se muestra" disabled>
+          <Button variant="ghost">Deshabilitado</Button>
+        </SimpleTooltip>
+      </div>
+    </TooltipProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(document.body);
+    const trigger = canvas.getByRole('button', { name: 'Con tooltip' });
+    const disabledTrigger = canvas.getByRole('button', { name: 'Deshabilitado' });
+
+    await userEvent.hover(trigger);
+    const tooltipPanel = await body.findByRole('tooltip', {}, { timeout: 1000 });
+    await expect(tooltipPanel).toHaveTextContent('Atajo ergonómico');
+
+    await userEvent.unhover(trigger);
+    await waitFor(() => expect(body.queryByRole('tooltip')).not.toBeInTheDocument(), {
+      timeout: 1500,
+    });
+
+    await userEvent.hover(disabledTrigger);
+    await expect(body.queryByRole('tooltip')).not.toBeInTheDocument();
   },
 };

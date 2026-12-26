@@ -112,3 +112,36 @@ export const DecorativeDefault: Story = {
     await expect(el).not.toHaveAttribute('aria-label');
   },
 };
+
+export const SolidPropAndCustomColors: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <IconBadge solid tone="primary" label="solid primary bool">
+        <RocketIcon />
+      </IconBadge>
+      <IconBadge solid color="#facc15" label="custom light solid">
+        <LightningBoltIcon />
+      </IconBadge>
+      <IconBadge solid color="#1e3a8a" label="custom dark solid">
+        <StarIcon />
+      </IconBadge>
+      <IconBadge solid={false} color="#1e3a8a" label="custom soft">
+        <InfoCircledIcon />
+      </IconBadge>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const semantic = canvas.getByRole('img', { name: 'solid primary bool' });
+    await expect(semantic.className.split(' ')).toContain('bg-primary');
+    await expect(semantic.className.split(' ')).toContain('text-primary-content');
+
+    const light = canvas.getByRole('img', { name: 'custom light solid' });
+    await expect(light.style.backgroundColor).toBe('rgb(250, 204, 21)');
+    await expect(light.style.color).toBe('rgb(17, 24, 39)');
+
+    const dark = canvas.getByRole('img', { name: 'custom dark solid' });
+    await expect(dark.style.backgroundColor).toBe('rgb(30, 58, 138)');
+    await expect(dark.style.color).toBe('rgb(255, 255, 255)');
+  },
+};
