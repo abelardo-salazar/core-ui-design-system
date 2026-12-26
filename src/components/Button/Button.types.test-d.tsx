@@ -7,6 +7,9 @@ const valid = [
   <Button key="d" variant="outline" size="sm" fullWidth>
     Full
   </Button>,
+  <Button key="e" loading>
+    Saving
+  </Button>,
 ];
 
 const invalid = [

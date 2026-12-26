@@ -149,6 +149,10 @@ const nextFrames = () =>
 // 3. 5 tabs at 390px: the list scrolls inside its container instead of overflowing it, with no
 // visible scrollbar, and the active trigger stays in view however the value changes.
 export const ScrollsWhenItDoesNotFit: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   tags: ['real-css'],
   render: () => <ScrollDemo />,
   play: async ({ canvasElement }) => {
@@ -192,6 +196,10 @@ export const ScrollsWhenItDoesNotFit: Story = {
 
 // 4. An initial value that doesn't fit is also in view.
 export const RevealsInitialValue: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   tags: ['real-css'],
   render: () => (
     <Tabs defaultValue={LONG_TABS[4]} className="w-[390px]">
@@ -206,6 +214,10 @@ export const RevealsInitialValue: Story = {
 
 // 5. With the list off screen, changing the value scrolls the list and leaves the page alone.
 export const DoesNotMoveThePage: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   tags: ['real-css'],
   render: () => <ScrollDemo spacer />,
   play: async ({ canvasElement }) => {
@@ -224,6 +236,10 @@ export const DoesNotMoveThePage: Story = {
 
 // 6. Inside a flex container, Tabs needs min-w-0 to be limited by it, as the README says.
 export const InsideFlexContainer: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   tags: ['real-css'],
   render: () => (
     <div className="flex w-[390px]" data-testid="frame">
@@ -259,6 +275,10 @@ export const FitsWithoutScrolling: Story = {
 
 // 8. A counter in a trigger: the number is part of the accessible name.
 export const TriggerWithBadge: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   render: () => (
     <Tabs defaultValue="inbox">
       <TabsList>
@@ -285,6 +305,10 @@ export const TriggerWithBadge: Story = {
 // again when the font load ends. Simulated with padding (no real fonts) and a loadingdone event.
 // The list already overflows, so its box doesn't change and only loadingdone can catch it.
 export const RevealsAfterFontsLoad: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   tags: ['real-css'],
   render: () => (
     <Tabs defaultValue={LONG_TABS[4]} className="w-[390px]">
@@ -319,6 +343,10 @@ export const RevealsAfterFontsLoad: Story = {
 
 // 10. When the list's size changes (rotation, resizing), the active one is revealed again.
 export const RevealsOnResize: Story = {
+  // Layout fixture intentionally omits TabsContent panels.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] } },
+  },
   tags: ['real-css'],
   render: () => (
     <div className="w-[390px]" data-testid="frame">

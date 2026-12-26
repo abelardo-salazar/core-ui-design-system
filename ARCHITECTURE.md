@@ -9,7 +9,7 @@ Este documento reúne decisiones y mecanismos internos del design system que no 
 Los tokens semánticos de color y radio (`--primary`, `--base-100`, `--error-focus`, etc.) están definidos en `src/tailwind.css` (ver [más abajo](#srctailwindcss-fuente-única-de-tokens-y-capas-base)), dentro de:
 
 - `@layer base { :root {...} }` — valores por defecto (tema claro).
-- `@layer base { :root:has(.dark), .dark {...} }` — overrides de tema oscuro.
+- `@layer base { .dark {...} }` — overrides de tema oscuro aislados al contenedor `.dark` (sin `:root:has(.dark)` para evitar que un preview oscuro invierta toda la página).
 
 El orden real de capas en `style.css` compilado (Tailwind v4) es el siguiente; con `./tailwind.css` lo fija la compilación del consumidor:
 
@@ -134,6 +134,12 @@ Un paquete va en `peerDependencies` si trae `'use client'` propio o si puede dup
 Razón: con `preserveModules`, Rollup pierde las directivas de los chunks que no son entry, así que un paquete cliente empaquetado en `dist/node_modules` llega al consumidor sin su `'use client'`. Y una instancia duplicada (la empaquetada más la del consumidor) rompe los contextos: el provider de una copia no lo ve el consumidor de la otra.
 
 **El build hace cumplir la parte de la directiva.** `verify-client-directives --post-build` recorre los módulos empaquetados en `dist/node_modules`, ubica cada uno en su original del `node_modules` del repo y falla si alguno empieza con `'use client'`. El mensaje nombra el paquete, su versión y el archivo. Mira el original porque en `dist` la directiva ya no está. También falla si un módulo no tiene original reconocible, para no quedar ciego ante un cambio de layout. La parte del estado compartido no se puede detectar así y se sigue revisando a mano.
+
+**Nota sobre externalización de `dependencies`:** desde la auditoría posterior a `0.19.2`, `vite.config.ts` externaliza todas las `dependencies` y `peerDependencies` (incluidos subpaths como `react/jsx-runtime` o `@daypicker/react/locale`), por lo que Rollup con `preserveModules` ya no duplica código de terceros en `dist/node_modules/`. `dist/THIRD-PARTY-NOTICES.txt` sigue generándose y verificándose para las fuentes redistribuidas en `dist/fonts/`.
+
+**Migración progresiva a React 19 `ref` como prop (diferida):** se mantiene `React.forwardRef` en los componentes existentes para evitar riesgo de regresión en overloads polimórficos (`asChild`) y tests de tipos (`.test-d.tsx`); los componentes nuevos o refactors focalizados pueden adoptar `ref` como prop de forma incremental.
+
+**Flujo de releases:** se mantiene el flujo propio basado en tags anotados + OIDC (`release.yml`) + `verify:readme` en lugar de adoptar `@changesets/cli`, evitando duplicar o romper las guardias de publicación.
 
 `tailwindcss-animate` está en `dependencies` por otro motivo: ver [`src/tailwind.css`](#srctailwindcss-fuente-única-de-tokens-y-capas-base).
 

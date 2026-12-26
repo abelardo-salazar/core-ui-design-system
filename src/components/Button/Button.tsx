@@ -10,6 +10,9 @@ import { buttonVariants } from './buttonVariants';
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  /** Puts the button in a busy, disabled state with a spinner (consistent with `DataTable` and `SearchBar`). */
+  loading?: boolean;
+  /** @deprecated Use `loading` instead. Kept for backwards compatibility until v1.0.0. */
   isLoading?: boolean;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
@@ -25,6 +28,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       shape,
       fullWidth,
       asChild = false,
+      loading = false,
       isLoading = false,
       startIcon,
       endIcon,
@@ -41,7 +45,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // it spreads into `...props` and ends up as an HTML attribute `shape="pill"` in the DOM
     // instead of applying the class (same risk that already happened with `size` in Badge).
     const classes = cn(buttonVariants({ variant, size, shape, fullWidth, className }));
-    const isDisabled = isLoading || disabled;
+    const isBusy = Boolean(loading || isLoading);
+    const isDisabled = isBusy || disabled;
     const spinnerClassName = cn(
       'h-4 w-4 animate-spin',
       size !== 'icon' && children != null && 'mr-2',
@@ -62,24 +67,49 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(classes, isDisabled && 'pointer-events-none')}
           ref={ref}
           aria-disabled={isDisabled}
-          data-loading={isLoading}
+          aria-busy={isBusy || undefined}
+          data-loading={isBusy || undefined}
           onClick={handleClick}
           {...props}
         >
-          {isLoading && <ReloadIcon className={spinnerClassName} />}
-          {!isLoading && startIcon && <span className="mr-2">{startIcon}</span>}
+          {isBusy && <ReloadIcon aria-hidden="true" className={spinnerClassName} />}
+          {!isBusy && startIcon && (
+            <span aria-hidden="true" className="mr-2">
+              {startIcon}
+            </span>
+          )}
           <Slottable>{children}</Slottable>
-          {!isLoading && endIcon && <span className="ml-2">{endIcon}</span>}
+          {!isBusy && endIcon && (
+            <span aria-hidden="true" className="ml-2">
+              {endIcon}
+            </span>
+          )}
         </Comp>
       );
     }
 
     return (
-      <button className={classes} disabled={isDisabled} onClick={onClick} ref={ref} {...props}>
-        {isLoading && <ReloadIcon className={spinnerClassName} />}
-        {!isLoading && startIcon && <span className="mr-2">{startIcon}</span>}
+      <button
+        className={classes}
+        disabled={isDisabled}
+        aria-busy={isBusy || undefined}
+        data-loading={isBusy || undefined}
+        onClick={onClick}
+        ref={ref}
+        {...props}
+      >
+        {isBusy && <ReloadIcon aria-hidden="true" className={spinnerClassName} />}
+        {!isBusy && startIcon && (
+          <span aria-hidden="true" className="mr-2">
+            {startIcon}
+          </span>
+        )}
         {children}
-        {!isLoading && endIcon && <span className="ml-2">{endIcon}</span>}
+        {!isBusy && endIcon && (
+          <span aria-hidden="true" className="ml-2">
+            {endIcon}
+          </span>
+        )}
       </button>
     );
   },

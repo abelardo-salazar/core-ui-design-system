@@ -135,6 +135,12 @@ export const DefaultRatio: Story = {
 // 5. The props go to the inner div, not to the wrapper. The consumer's style is merged on the
 // inner div, but the positioning styles win (they're applied after it).
 export const PropsOnInner: Story = {
+  // This fixture asserts that arbitrary `aria-label` props pass through to the inner div.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-prohibited-attr', enabled: false }] },
+    },
+  },
   render: () => (
     <div data-testid="root" style={{ width: 320 }}>
       <AspectRatio

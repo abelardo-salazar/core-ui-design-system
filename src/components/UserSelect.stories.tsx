@@ -71,6 +71,12 @@ const inCase = (name: string, selector: string) => `[data-case="${name}"] ${sele
 
 // 1. Controls with a button look: not selectable. Fields: selectable.
 export const InlineElements: StoryObj = {
+  // Fixture renders tab triggers without matching TabsContent panels.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] },
+    },
+  },
   render: () => (
     <div className="flex w-96 flex-col items-start gap-3">
       <Case name="Button">

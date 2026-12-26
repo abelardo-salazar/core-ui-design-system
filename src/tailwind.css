@@ -50,6 +50,11 @@
   --radius-box: var(--rounded-box);
   --radius-btn: var(--rounded-btn);
 
+  /* Elevation */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
   --animate-accordion-down: accordion-down var(--duration-fast, 150ms) var(--ease-default, ease-out);
   --animate-accordion-up: accordion-up var(--duration-fast, 150ms) var(--ease-default, ease-out);
 }
@@ -149,11 +154,6 @@
     --rounded-box: 1rem;
     --rounded-btn: 0.5rem;
 
-    /* Elevation */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-
     /* Z-Index */
     --z-dropdown: 50;
     --z-sticky: 100;
@@ -167,7 +167,6 @@
   }
 
   /* --- DARK MODE OVERRIDES --- */
-  :root:has(.dark),
   .dark {
     color-scheme: dark;
 
@@ -262,17 +261,6 @@
       --duration-normal: 0.01ms;
     }
 
-    *,
-    ::before,
-    ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {

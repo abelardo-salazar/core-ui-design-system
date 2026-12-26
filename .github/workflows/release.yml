@@ -129,6 +129,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify bundle size
+        run: npm run verify:bundle-size
+
       - name: Verify Tailwind consumer
         run: npm run verify:tailwind-consumer
 

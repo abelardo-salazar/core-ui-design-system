@@ -78,6 +78,12 @@ const checkPressed = async (targets: Target[]) => {
 // 1. The inline interactive components: each element that has a hover: has the same style
 // pressed, with the same token; the disabled ones don't react.
 export const PressedLooksLikeHover: StoryObj = {
+  // Fixture renders tab triggers without matching TabsContent panels.
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'aria-valid-attr-value', enabled: false }] },
+    },
+  },
   render: () => (
     <div className="flex flex-col items-start gap-4">
       {harness}

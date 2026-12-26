@@ -93,7 +93,7 @@ const SelectField = React.forwardRef<React.ElementRef<typeof SelectTrigger>, Sel
             // what makes it look like Input. Without error: the primary border on focus, which in
             // error must stay the error one.
             className={cn(
-              'transition-colors data-[placeholder]:text-base-content/50',
+              'transition-colors data-[placeholder]:text-base-content/70',
               !hasError && 'focus-visible:border-primary',
             )}
           >
