@@ -64,6 +64,20 @@ export const Default: Story = {
   },
 };
 
+export const SmallTouchTarget: Story = {
+  args: {
+    children: 'Compact',
+    size: 'sm',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button', { name: 'Compact' });
+    await expect(button.className.split(' ')).toContain('h-8');
+    await expect(button.className).toContain('pointer-coarse:after:min-h-11');
+    await expect(button.className).toContain('pointer-coarse:after:min-w-11');
+  },
+};
+
 // 1b. Native disabled: the click must not fire the consumer's onClick.
 export const Disabled: Story = {
   args: {
