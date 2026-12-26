@@ -98,6 +98,22 @@ export const AsChildLink: Story = {
   },
 };
 
+export const WithHintAndNonTabular: Story = {
+  args: {
+    label: 'Estado del servicio',
+    value: 'Óptimo',
+    hint: 'Actualizado hace 2 minutos',
+    tabular: false,
+    className: 'w-72',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const valueEl = canvas.getByText('Óptimo');
+    await expect(valueEl.className.split(' ')).not.toContain('tabular-nums');
+    await expect(canvas.getByText('Actualizado hace 2 minutos')).toBeInTheDocument();
+  },
+};
+
 export const SummaryTotals: Story = {
   render: () => (
     <div className="grid w-80 gap-3">

@@ -6,6 +6,7 @@ import {
   AppShell,
   AppShellBottomBar,
   AppShellBottomBarAction,
+  AppShellBottomBarItem,
   AppShellHeader,
   AppShellMain,
   AppShellSidebar,
@@ -146,5 +147,112 @@ export const WithBottomBarAction: Story = {
   render: () => {
     const onAction = fn();
     return <DemoShell onActionClick={onAction} />;
+  },
+};
+
+export const WithBadgesAndAccessibility: Story = {
+  render: function Render() {
+    const [routeAnnouncement, setRouteAnnouncement] = React.useState('Página actual: Inicio');
+    return (
+      <AppShell
+        skipToContentHref="#main-content"
+        skipToContentLabel="Saltar al contenido principal"
+        routeAnnouncement={routeAnnouncement}
+        className="min-h-[420px]"
+      >
+        <AppShellSidebar
+          header={<span className="text-sm font-semibold text-base-content">Mi App</span>}
+        >
+          <AppShellSidebarGroup label="Principal">
+            <AppShellSidebarItem
+              icon={<HomeIcon />}
+              href="#home"
+              active
+              onClick={() => setRouteAnnouncement('Página actual: Inicio')}
+            >
+              Inicio
+            </AppShellSidebarItem>
+            <AppShellSidebarItem
+              icon={<DashboardIcon />}
+              href="#alerts"
+              badge={5}
+              badgeVariant="destructive"
+              badgeSrLabel="5 alertas pendientes"
+              onClick={() => setRouteAnnouncement('Página actual: Alertas')}
+            >
+              Alertas
+            </AppShellSidebarItem>
+            <AppShellSidebarItem
+              icon={<ReaderIcon />}
+              href="#docs"
+              badge="Nuevo"
+              badgeVariant="secondary"
+              badgeSrLabel="Sección nueva"
+            >
+              Documentos
+            </AppShellSidebarItem>
+          </AppShellSidebarGroup>
+        </AppShellSidebar>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <AppShellHeader>
+            <h1 className="text-base font-semibold">Resumen</h1>
+          </AppShellHeader>
+          <AppShellMain id="main-content" className="p-6">
+            <p className="text-sm text-base-content/70">Contenido principal con skip link.</p>
+          </AppShellMain>
+        </div>
+
+        <AppShellBottomBar aria-label="Navegación móvil">
+          <AppShellBottomBarItem
+            icon={<HomeIcon />}
+            label="Inicio"
+            href="#home"
+            active
+            badgeCount={0}
+          />
+          <AppShellBottomBarItem
+            icon={<DashboardIcon />}
+            label="Alertas"
+            href="#alerts"
+            badgeCount={120}
+            badgeTone="error"
+            badgeSrLabel="120 alertas sin leer"
+          />
+          <AppShellBottomBarItem asChild icon={<ReaderIcon />} label="Docs">
+            <a href="#docs">Docs</a>
+          </AppShellBottomBarItem>
+        </AppShellBottomBar>
+      </AppShell>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    const skipLink = canvas.getByRole('link', { name: 'Saltar al contenido principal' });
+    await expect(skipLink).toHaveAttribute('href', '#main-content');
+
+    const announcer = canvas.getByRole('status');
+    await expect(announcer).toHaveAttribute('aria-live', 'polite');
+    await expect(announcer).toHaveAttribute('aria-atomic', 'true');
+    await expect(announcer).toHaveTextContent('Página actual: Inicio');
+
+    const sidebar = canvas.getByRole('complementary', { name: 'Sidebar navigation' });
+    const alertsItem = within(sidebar).getByRole('link', { name: /Alertas/ });
+    await expect(alertsItem).toHaveTextContent('5 alertas pendientes');
+    const visualBadge = alertsItem.querySelector('div[aria-hidden="true"]');
+    await expect(visualBadge).toHaveTextContent('5');
+
+    const bottomBar = canvas.getByRole('navigation', { name: 'Navegación móvil' });
+    const bottomAlerts = within(bottomBar).getByRole('link', { name: /Alertas/ });
+    await expect(bottomAlerts).toHaveTextContent('99+');
+    await expect(bottomAlerts).toHaveTextContent('120 alertas sin leer');
+
+    const bottomHome = within(bottomBar).getByRole('link', { name: 'Inicio' });
+    await expect(bottomHome).toHaveAttribute('aria-current', 'page');
+
+    const collapseBtn = canvas.getByRole('button', { name: 'Collapse sidebar' });
+    await userEvent.click(collapseBtn);
+    await expect(alertsItem).toHaveTextContent('5 alertas pendientes');
   },
 };
