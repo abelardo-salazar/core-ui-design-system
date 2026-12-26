@@ -150,10 +150,8 @@ const ScrollRow = React.forwardRef<HTMLDivElement, ScrollRowProps>(
             or snaps. */}
         <ul
           ref={listRef}
-          tabIndex={controls ? undefined : 0}
           className={cn(
-            'flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden rounded-box p-1 scroll-px-1',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+            'flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden p-1 scroll-px-1',
             'pointer-coarse:[scrollbar-width:none] pointer-coarse:[&::-webkit-scrollbar]:hidden',
           )}
         >

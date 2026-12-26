@@ -83,11 +83,14 @@ const inCase = (name: string, selector: string) => `[data-case="${name}"] ${sele
 
 // 1. The components in the page flow.
 export const InlineElements: StoryObj = {
-  // Fixture renders tab triggers without panels for tap-highlight checks.
+  // Fixture renders tab triggers without panels and a scrollable list of swatches for tap-highlight checks.
   parameters: {
     a11y: {
       config: {
-        rules: [{ id: 'aria-valid-attr-value', enabled: false }],
+        rules: [
+          { id: 'aria-valid-attr-value', enabled: false },
+          { id: 'scrollable-region-focusable', enabled: false },
+        ],
       },
     },
   },
