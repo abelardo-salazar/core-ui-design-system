@@ -295,6 +295,29 @@ if (process.argv.includes('--post-build')) {
     );
   }
 
+  // Ensure client hooks under src/hooks/*.ts preserve 'use client' in dist/hooks/*.js.
+  const hooksDir = join(ROOT, 'src/hooks');
+  if (existsSync(hooksDir)) {
+    const missingHookDirectives = [];
+    for (const entry of readdirSync(hooksDir)) {
+      if (!entry.endsWith('.ts') || entry.endsWith('.d.ts')) continue;
+      const srcPath = join(hooksDir, entry);
+      if (!USE_CLIENT_RE.test(firstLine(srcPath))) continue;
+      const distPath = join(ROOT, 'dist/hooks', entry.replace(/\.ts$/, '.js'));
+      if (!existsSync(distPath) || !USE_CLIENT_RE.test(firstLine(distPath))) {
+        missingHookDirectives.push(`dist/hooks/${entry.replace(/\.ts$/, '.js')}`);
+      }
+    }
+    if (missingHookDirectives.length > 0) {
+      console.error(
+        `✗ Client hook chunk(s) missing 'use client' directive:\n    - ${missingHookDirectives.join('\n    - ')}`,
+      );
+      failed = true;
+    } else {
+      console.log("✓ Client hooks under dist/hooks/ preserve 'use client'.");
+    }
+  }
+
   process.exit(failed ? 1 : 0);
 }
 

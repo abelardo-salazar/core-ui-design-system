@@ -1,28 +1,39 @@
 # Changelog
 
-## [Unreleased]
+## [0.20.0] - 2026-12-25
 
 ### Added
 
-- **`docs/PARITY-MATRIX.md`**: matriz de paridad Web ↔ Native (`core-ui-design-system` vs `core-ui-native`) con convenciones de plataforma, candidatos de alineación y divergencias intencionales.
-- **`docs/API.md`**: documentación detallada de API de componentes extraída de `README.md` para mantener el README principal conciso.
+- **`ConfirmDialog`** (`'use client'`): diálogo de confirmación compuesto sobre `Dialog` (con soporte `adaptive`) y `Button`, tonos semánticos, estado `pending`, `errorMessage` inline accesible y `secondaryAction`.
+- **`SectionCardHeader`** (server-safe): cabecera de sección con `title`, `description`, `actions`, `actionsLayout` (`'responsive' | 'inline'`) y `as`.
+- **`TagChip`, `TagFilterBar` y `TagSelector`** (`'use client'`): primitivos reutilizables de etiquetas y filtrado.
+- **`SimpleTooltip`** (`'use client'`): alias declarativo de `ActionTooltip` exportado desde `Tooltip`.
+- **`SegmentedProgressBar`** (server-safe): alias exportado desde `SegmentedBar`; extensión de `SegmentedBar` con `colorClassName`, `formattedValue`, `emptyMessage` y `footnote`.
+- **`VisualMultiSelectGroup`**: nuevo export de `VisualRadioGroup` junto con modos `mode="multiple"` y `allowDeselect`.
+- **`AppShellBottomBarItem`**: nuevo subcomponente de `AppShell` con soporte de badges y tonos (`AppShellSidebarItemBadgeVariant`, `AppShellBottomBarBadgeTone`).
+- **Hooks `'use client'`**: `useCollapsibleSelection` y `useKeyboardShortcut` (con bloqueo automático en inputs editables y modales).
+- **`IconBadge`**: props `solid` y `color` con cálculo automático de contraste WCAG AA (`src/utils/contrast.ts`).
+- **`StatCard`**: props `hint` y `tabular` (`true` por defecto).
+- **`ColorIconPicker`**: colapso de íconos mediante `maxVisibleIcons` y `labels` (`showMore` / `showLess`), manteniendo visible el ícono seleccionado.
 - **`Button` (`loading`)**: nueva prop `loading?: boolean` alineada con `DataTable` y `SearchBar`; `isLoading` se mantiene como alias `@deprecated` retrocompatible hasta `v1.0.0`.
 - **`src/tokens.json`**: ampliado con `palette`, `dark.color`, `fontFamily` y `zIndex`.
+- **Documentación modular**: `docs/API.md` (referencia detallada extraída de `README.md`) y `docs/PARITY-MATRIX.md` (matriz de paridad Web ↔ Native).
 
 ### Changed
 
-- **Build (`vite.config.ts`)**: externalizadas todas las `dependencies` y `peerDependencies` (incluidos subpaths) para eliminar `dist/node_modules/` (~1.86 MB) del artefacto publicado.
+- **Build (`vite.config.ts`)**: externalizadas todas las `dependencies` y `peerDependencies` (incluidos subpaths) para eliminar `dist/node_modules/` (~51% de reducción en `dist/`).
 - **`package.json`**: marcadas como `optional: true` en `peerDependenciesMeta` las 18 peer dependencies específicas de componentes (Radix UI, TanStack Table, `cmdk`, `sonner`) y limpiado `sideEffects` a `["**/*.css"]`.
-- **Storybook (`a11y.test`)**: promovido de `'todo'` a `'error'` para fallar CI ante violaciones de accesibilidad detectadas por axe-core.
-- **Guardia de bundle (`scripts/verify-bundle-size.mjs`)**: conectada en `ci.yml` y `release.yml`, verificando ausencia de `dist/node_modules/`, entrypoints (`index.js`, `charts.js`, `tour.js`, `locale.js`) y presupuesto total de `dist/`.
-- **Tokens (`src/tailwind.css`)**: `--shadow-sm/md/lg` movidos a `@theme` y eliminado el bloque `@media (prefers-reduced-motion: reduce)` duplicado.
+- **Storybook (`a11y.test`) y CI**: promovido `a11y.test` de `'todo'` a `'error'` en `.storybook/preview.ts`; guardia `scripts/verify-bundle-size.mjs` conectada en `ci.yml` y `release.yml` (verifica ausencia de `dist/node_modules/`, entrypoints y presupuesto total de `dist/`).
+- **Ergonomía táctil (`pointer-coarse`)**: áreas de toque ampliadas a `44×44px` vía `::after` en `Button` (`size="sm"`), `CopyButton`, `Chip` (`sm`/`md`) y `VisualRadioGroup` (pills y toggle de colapso) sin afectar densidad en desktop.
+- **`SpotlightTour`, `Dialog` y `src/tailwind.css`**: backdrop oscuro fijo en `SpotlightTour`, `scrollbar-gutter` en `Dialog`, tokens `--shadow-sm/md/lg` movidos a `@theme` y soporte unificado de `prefers-reduced-motion` (eliminando bloque duplicado).
 
 ### Fixed
 
 - **Dark mode aislado (`src/tailwind.css`)**: eliminado `:root:has(.dark)` para que un contenedor `.dark` no invierta `:root` globalmente.
-- **`Button` (a11y)**: añadidos `aria-busy`, `data-loading` en ambas ramas (nativa y `asChild`) y `aria-hidden="true"` en spinner e íconos decorativos.
+- **`Button` (a11y)**: añadidos `aria-busy` y `data-loading` en ambas ramas (nativa y `asChild`), y `aria-hidden="true"` en spinner e íconos decorativos.
 - **Contraste WCAG AA y nombres accesibles**: ajustados placeholders y estado de error de `text-base-content/50` / `text-error/50` a `text-base-content/70` / `text-error-focus` en `Select`, `SelectField` y `Combobox`; propagado `aria-label`/`aria-labelledby` al thumb en `Slider`.
 - **`DonutChart`**: alineados los colores hex de fallback con la paleta de `src/tailwind.css`.
+- **Hooks RSC (`vite.config.ts`, `scripts/verify-client-directives.mjs`)**: preservada la directiva `'use client'` en `dist/hooks/useCollapsibleSelection.js` y `dist/hooks/useKeyboardShortcut.js` con guardia post-build.
 
 ## [0.19.2] - 2026-12-24
 
