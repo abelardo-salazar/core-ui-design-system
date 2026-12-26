@@ -1,6 +1,6 @@
 # Matriz de paridad Web ↔ Native
 
-Comparativa entre `@abelardo-salazar/core-ui-design-system` (**Web**, `v0.19.2`, 81 componentes) y `@abelardo-salazar/core-ui-native` (**Native**, `v0.5.1`, 66 componentes).
+Comparativa entre `@abelardo-salazar/core-ui-design-system` (**Web**, `v0.20.0`, 81 componentes) y `@abelardo-salazar/core-ui-native` (**Native**, `v0.6.0`, 66 componentes).
 
 > Esta matriz define dónde conviene alinear contratos/nomenclatura y dónde es correcto respetar convenciones propias de cada plataforma.
 

@@ -37,6 +37,10 @@ const CLIENT_ENTRY_POINTS = CLIENT_ENTRY_POINTS_RELATIVE.map((p) =>
 // checks it with that meaning.
 const CHARTS_ENTRY = resolve(__dirname, 'src/charts.ts').replace(/\\/g, '/');
 const TOUR_ENTRY = resolve(__dirname, 'src/tour.ts').replace(/\\/g, '/');
+const CLIENT_HOOK_ENTRY_POINTS = [
+  'src/hooks/useCollapsibleSelection.ts',
+  'src/hooks/useKeyboardShortcut.ts',
+].map((p) => resolve(__dirname, p).replace(/\\/g, '/'));
 
 function preserveUseClientDirective(): Plugin {
   return {
@@ -47,6 +51,7 @@ function preserveUseClientDirective(): Plugin {
         !!facadeModuleId &&
         (facadeModuleId === CHARTS_ENTRY ||
           facadeModuleId === TOUR_ENTRY ||
+          CLIENT_HOOK_ENTRY_POINTS.includes(facadeModuleId) ||
           CLIENT_ENTRY_POINTS.includes(facadeModuleId));
       const alreadyHasDirective = /^['"]use client['"];?/.test(code);
 
