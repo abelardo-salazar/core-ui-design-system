@@ -10,7 +10,11 @@ import {
   RocketIcon,
   StarIcon,
 } from '@radix-ui/react-icons';
-import { VisualRadioGroup, type VisualRadioGroupOption } from './VisualRadioGroup';
+import {
+  VisualMultiSelectGroup,
+  VisualRadioGroup,
+  type VisualRadioGroupOption,
+} from './VisualRadioGroup';
 
 const sampleOptions: VisualRadioGroupOption[] = [
   { value: 'home', label: 'Hogar', icon: <HomeIcon />, color: '#3b82f6' },
@@ -206,5 +210,84 @@ export const DisabledOptions: Story = {
     await userEvent.click(paused);
     await expect(active).toHaveAttribute('aria-checked', 'true');
     await expect(args.onChange).not.toHaveBeenCalled();
+  },
+};
+
+export const AllowDeselect: Story = {
+  args: {
+    label: 'Filtro opcional',
+    options: sampleOptions.slice(0, 4),
+    variant: 'pills',
+    allowDeselect: true,
+    defaultValue: 'home',
+    onChange: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getByRole('radiogroup', { name: 'Filtro opcional' });
+    const home = within(group).getByRole('radio', { name: 'Hogar' });
+
+    await expect(home).toHaveAttribute('aria-checked', 'true');
+    await userEvent.click(home);
+    await expect(home).toHaveAttribute('aria-checked', 'false');
+    await expect(args.onChange).toHaveBeenCalledWith(undefined);
+  },
+};
+
+export const MultipleMode: Story = {
+  render: () => (
+    <VisualRadioGroup
+      label="Intereses"
+      mode="multiple"
+      options={sampleOptions.slice(0, 5)}
+      variant="pills"
+      defaultValue={['home', 'heart']}
+      onChange={fn()}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getByRole('group', { name: 'Intereses' });
+    const home = within(group).getByRole('checkbox', { name: 'Hogar' });
+    const star = within(group).getByRole('checkbox', { name: 'Favoritos' });
+    const heart = within(group).getByRole('checkbox', { name: 'Salud' });
+
+    await expect(home).toHaveAttribute('aria-checked', 'true');
+    await expect(star).toHaveAttribute('aria-checked', 'false');
+    await expect(heart).toHaveAttribute('aria-checked', 'true');
+
+    await userEvent.click(star);
+    await expect(star).toHaveAttribute('aria-checked', 'true');
+    await userEvent.click(home);
+    await expect(home).toHaveAttribute('aria-checked', 'false');
+  },
+};
+
+export const MultipleCollapsible: Story = {
+  render: () => (
+    <VisualMultiSelectGroup
+      label="Categorías seleccionadas"
+      options={sampleOptions}
+      variant="pills"
+      maxVisible={3}
+      defaultValue={['bolt', 'rocket']}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getByRole('group', { name: 'Categorías seleccionadas' });
+
+    await expect(within(group).getAllByRole('checkbox')).toHaveLength(3);
+    await expect(within(group).getByRole('checkbox', { name: 'Energía' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await expect(within(group).getByRole('checkbox', { name: 'Metas' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Ver más (+5)' }));
+    await expect(within(group).getAllByRole('checkbox')).toHaveLength(8);
   },
 };

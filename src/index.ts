@@ -24,6 +24,7 @@ export * from './components/Chip';
 export * from './components/ColorIconPicker';
 export * from './components/ColorPicker';
 export * from './components/Combobox';
+export * from './components/ConfirmDialog';
 export * from './components/ContextualHelp';
 export * from './components/CopyButton';
 export * from './components/DataTable';
@@ -82,3 +83,8 @@ export * from './components/VisuallyHidden';
 // Export utilities that are needed externally
 export { cn } from './utils/cn';
 export { announce, type AnnounceOptions } from './utils/announce';
+export {
+  useCollapsibleSelection,
+  type UseCollapsibleSelectionOptions,
+  type UseCollapsibleSelectionResult,
+} from './hooks/useCollapsibleSelection';

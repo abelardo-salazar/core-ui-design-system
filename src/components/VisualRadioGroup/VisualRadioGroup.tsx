@@ -3,8 +3,10 @@
 import * as React from 'react';
 import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '../../utils/cn';
+import { useCollapsibleSelection } from '../../hooks/useCollapsibleSelection';
 
 export type VisualRadioGroupVariant = 'grid' | 'pills';
+export type VisualRadioGroupMode = 'single' | 'multiple';
 
 export interface VisualRadioGroupOption<T extends string = string> {
   /** Unique value for the option. */
@@ -19,19 +21,13 @@ export interface VisualRadioGroupOption<T extends string = string> {
   disabled?: boolean;
 }
 
-export interface VisualRadioGroupProps<T extends string = string> extends Omit<
+interface VisualRadioGroupBaseProps<T extends string = string> extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue'
 > {
   /** Accessible visible label linked via `aria-labelledby`. */
   label: string;
-  /** Controlled selected value. */
-  value?: T;
-  /** Initial selected value for uncontrolled usage. */
-  defaultValue?: T;
-  /** Called when the selected option changes. */
-  onChange?: (value: T) => void;
-  /** Options to render in the radio group. */
+  /** Options to render in the group. */
   options: readonly VisualRadioGroupOption<T>[];
   /** Visual layout variant. @default 'grid' */
   variant?: VisualRadioGroupVariant;
@@ -45,12 +41,68 @@ export interface VisualRadioGroupProps<T extends string = string> extends Omit<
   disabled?: boolean;
 }
 
+export interface VisualRadioGroupSingleProps<
+  T extends string = string,
+> extends VisualRadioGroupBaseProps<T> {
+  /** Selection mode. @default 'single' */
+  mode?: 'single';
+  /** Allows clicking the already-selected option to clear the selection. @default false */
+  allowDeselect?: false;
+  /** Controlled selected value. */
+  value?: T;
+  /** Initial selected value for uncontrolled usage. */
+  defaultValue?: T;
+  /** Called when the selected option changes. */
+  onChange?: (value: T) => void;
+}
+
+export interface VisualRadioGroupSingleDeselectProps<
+  T extends string = string,
+> extends VisualRadioGroupBaseProps<T> {
+  /** Selection mode. @default 'single' */
+  mode?: 'single';
+  /** Allows clicking the already-selected option to clear the selection. */
+  allowDeselect: true;
+  /** Controlled selected value. */
+  value?: T;
+  /** Initial selected value for uncontrolled usage. */
+  defaultValue?: T;
+  /** Called when the selected option changes (or `undefined` when deselected). */
+  onChange?: (value: T | undefined) => void;
+}
+
+export interface VisualRadioGroupMultipleProps<
+  T extends string = string,
+> extends VisualRadioGroupBaseProps<T> {
+  /** Selection mode. */
+  mode: 'multiple';
+  allowDeselect?: never;
+  /** Controlled selected values. */
+  value?: readonly T[];
+  /** Initial selected values for uncontrolled usage. */
+  defaultValue?: readonly T[];
+  /** Called when the selected options change. */
+  onChange?: (value: T[]) => void;
+}
+
+export type VisualRadioGroupProps<T extends string = string> =
+  | VisualRadioGroupSingleProps<T>
+  | VisualRadioGroupSingleDeselectProps<T>
+  | VisualRadioGroupMultipleProps<T>;
+
+export type VisualMultiSelectGroupProps<T extends string = string> = Omit<
+  VisualRadioGroupMultipleProps<T>,
+  'mode'
+>;
+
+const getOptionKey = <T extends string>(opt: VisualRadioGroupOption<T>) => opt.value;
+
 function VisualRadioGroupInner<T extends string = string>(
-  {
+  props: VisualRadioGroupProps<T>,
+  ref: React.ForwardedRef<HTMLDivElement>,
+) {
+  const {
     label,
-    value: valueProp,
-    defaultValue,
-    onChange,
     options,
     variant = 'grid',
     gridCols = 'grid-cols-4 sm:grid-cols-5',
@@ -58,39 +110,63 @@ function VisualRadioGroupInner<T extends string = string>(
     fullWidth = false,
     disabled = false,
     className,
-    ...props
-  }: VisualRadioGroupProps<T>,
-  ref: React.ForwardedRef<HTMLDivElement>,
-) {
-  const labelId = React.useId();
-  const [expanded, setExpanded] = React.useState(false);
-  const itemRefs = React.useRef<Map<string, HTMLButtonElement>>(new Map());
+    mode = 'single',
+    allowDeselect = false,
+    value: valueProp,
+    defaultValue,
+    onChange,
+    ...rest
+  } = props as VisualRadioGroupBaseProps<T> & {
+    mode?: VisualRadioGroupMode;
+    allowDeselect?: boolean;
+    value?: T | readonly T[];
+    defaultValue?: T | readonly T[];
+    onChange?: (value: T | T[] | undefined) => void;
+  };
 
-  const [value, setValue] = useControllableState<string>({
-    prop: valueProp,
-    defaultProp: defaultValue ?? '',
+  const labelId = React.useId();
+  const itemRefs = React.useRef<Map<string, HTMLButtonElement>>(new Map());
+  const isMultiple = mode === 'multiple';
+
+  const [singleValue, setSingleValue] = useControllableState<string>({
+    prop: !isMultiple ? (valueProp as string | undefined) : undefined,
+    defaultProp: !isMultiple ? ((defaultValue as string | undefined) ?? '') : '',
     onChange: (next) => {
-      if (next) onChange?.(next as T);
+      if (isMultiple) return;
+      if (allowDeselect) {
+        onChange?.(next ? (next as T) : undefined);
+      } else if (next) {
+        onChange?.(next as T);
+      }
     },
   });
 
-  const canCollapse = maxVisible !== undefined && maxVisible > 0 && options.length > maxVisible;
+  const [multipleValue, setMultipleValue] = useControllableState<string[]>({
+    prop: isMultiple ? (valueProp as string[] | undefined) : undefined,
+    defaultProp: isMultiple ? [...((defaultValue as readonly string[] | undefined) ?? [])] : [],
+    onChange: (next) => {
+      if (!isMultiple) return;
+      onChange?.(next as T[]);
+    },
+  });
 
-  const visibleOptions = React.useMemo(() => {
-    if (!canCollapse || expanded) return options;
+  const selectedKeys = React.useMemo(
+    () => (isMultiple ? multipleValue : singleValue ? [singleValue] : []),
+    [isMultiple, multipleValue, singleValue],
+  );
 
-    const sliced = options.slice(0, maxVisible);
-    const selectedIndex = value ? options.findIndex((opt) => opt.value === value) : -1;
-
-    if (selectedIndex >= maxVisible) {
-      const selectedOption = options[selectedIndex];
-      return [...sliced.slice(0, maxVisible - 1), selectedOption];
-    }
-
-    return sliced;
-  }, [canCollapse, expanded, maxVisible, options, value]);
-
-  const hiddenCount = options.length - visibleOptions.length;
+  const {
+    visibleItems: visibleOptions,
+    hiddenCount,
+    isCollapsible: canCollapse,
+    expanded,
+    toggleExpanded,
+  } = useCollapsibleSelection({
+    items: options,
+    selectedKeys,
+    getKey: getOptionKey,
+    maxVisible,
+  });
 
   const enabledVisibleOptions = React.useMemo(
     () => visibleOptions.filter((opt) => !disabled && !opt.disabled),
@@ -98,13 +174,32 @@ function VisualRadioGroupInner<T extends string = string>(
   );
 
   const tabStopValue = React.useMemo(() => {
-    const selectedEnabled = enabledVisibleOptions.find((opt) => opt.value === value);
+    const selectedEnabled = enabledVisibleOptions.find((opt) => opt.value === singleValue);
     if (selectedEnabled) return selectedEnabled.value;
     return enabledVisibleOptions[0]?.value;
-  }, [enabledVisibleOptions, value]);
+  }, [enabledVisibleOptions, singleValue]);
+
+  const handleSelectOption = (optionValue: T) => {
+    if (isMultiple) {
+      setMultipleValue((prev) => {
+        const current = prev ?? [];
+        return current.includes(optionValue)
+          ? current.filter((v) => v !== optionValue)
+          : [...current, optionValue];
+      });
+      return;
+    }
+
+    if (allowDeselect && singleValue === optionValue) {
+      setSingleValue('');
+      return;
+    }
+
+    setSingleValue(optionValue);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentValue: T) => {
-    if (enabledVisibleOptions.length === 0) return;
+    if (isMultiple || enabledVisibleOptions.length === 0) return;
 
     const currentIndex = enabledVisibleOptions.findIndex((opt) => opt.value === currentValue);
     if (currentIndex === -1) return;
@@ -134,19 +229,19 @@ function VisualRadioGroupInner<T extends string = string>(
     e.preventDefault();
     const nextOption = enabledVisibleOptions[nextIndex];
     if (nextOption) {
-      setValue(nextOption.value);
+      setSingleValue(nextOption.value);
       itemRefs.current.get(nextOption.value)?.focus();
     }
   };
 
   return (
-    <div ref={ref} className={cn(fullWidth ? 'w-full' : 'inline-block', className)} {...props}>
+    <div ref={ref} className={cn(fullWidth ? 'w-full' : 'inline-block', className)} {...rest}>
       <span id={labelId} className="mb-2 block text-sm font-medium text-base-content">
         {label}
       </span>
 
       <div
-        role="radiogroup"
+        role={isMultiple ? 'group' : 'radiogroup'}
         aria-labelledby={labelId}
         className={cn(
           variant === 'grid'
@@ -155,9 +250,11 @@ function VisualRadioGroupInner<T extends string = string>(
         )}
       >
         {visibleOptions.map((option) => {
-          const isSelected = value === option.value;
+          const isSelected = isMultiple
+            ? multipleValue.includes(option.value)
+            : singleValue === option.value;
           const isDisabled = disabled || option.disabled;
-          const isTabStop = !isDisabled && option.value === tabStopValue;
+          const isTabStop = isMultiple ? !isDisabled : !isDisabled && option.value === tabStopValue;
           const hasCustomColor = Boolean(option.color);
 
           const selectedStyle =
@@ -179,11 +276,11 @@ function VisualRadioGroupInner<T extends string = string>(
                 }
               }}
               type="button"
-              role="radio"
+              role={isMultiple ? 'checkbox' : 'radio'}
               aria-checked={isSelected}
               tabIndex={isTabStop ? 0 : -1}
               disabled={isDisabled}
-              onClick={() => setValue(option.value)}
+              onClick={() => handleSelectOption(option.value)}
               onKeyDown={(e) => handleKeyDown(e, option.value)}
               style={selectedStyle}
               className={cn(
@@ -232,7 +329,7 @@ function VisualRadioGroupInner<T extends string = string>(
       {canCollapse && (
         <button
           type="button"
-          onClick={() => setExpanded((prev) => !prev)}
+          onClick={toggleExpanded}
           className="mt-2 cursor-pointer text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           {expanded ? 'Ver menos' : `Ver más (+${hiddenCount})`}
@@ -248,4 +345,19 @@ const VisualRadioGroup = React.forwardRef(VisualRadioGroupInner) as <T extends s
 
 (VisualRadioGroup as React.ComponentType).displayName = 'VisualRadioGroup';
 
-export { VisualRadioGroup };
+function VisualMultiSelectGroupInner<T extends string = string>(
+  props: VisualMultiSelectGroupProps<T>,
+  ref: React.ForwardedRef<HTMLDivElement>,
+) {
+  return <VisualRadioGroup<T> ref={ref} {...props} mode="multiple" />;
+}
+
+const VisualMultiSelectGroup = React.forwardRef(VisualMultiSelectGroupInner) as <
+  T extends string = string,
+>(
+  props: VisualMultiSelectGroupProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> },
+) => React.ReactElement;
+
+(VisualMultiSelectGroup as React.ComponentType).displayName = 'VisualMultiSelectGroup';
+
+export { VisualRadioGroup, VisualMultiSelectGroup };
